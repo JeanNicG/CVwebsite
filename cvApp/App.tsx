@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   Animated,
@@ -13,6 +13,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { FontAwesome } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useFonts } from 'expo-font';
@@ -22,7 +23,7 @@ import {
   Inter_600SemiBold,
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
-import { email, name, sections, tagline, type EntryData, type SectionData } from './cvData';
+import { email, linkedin, name, sections, tagline, type EntryData, type SectionData } from './cvData';
 
 const colors = {
   background: '#1b1b1b',
@@ -42,16 +43,31 @@ const font = {
   body: 'Inter_400Regular',
   bodyItalic: 'Inter_400Regular_Italic',
   bodyBold: 'Inter_600SemiBold',
-  mono: 'Inter_400Regular',
 };
 
 const WIDE = 640;
+const SIDEBAR = 900; // at/above this width the nav becomes a fixed left sidebar
 const TEXT_MAX = 620;
 
-function Video({ source }: { source: number }) {
+function Player({ source }: { source: number }) {
   const player = useVideoPlayer(source);
   return <VideoView player={player} style={styles.fill} nativeControls />;
 }
+
+// The player (and its download) is only created after a tap, so the page loads no video up front.
+function Video({ source }: { source: number }) {
+  const [started, setStarted] = useState(false);
+  if (started) return <Player source={source} />;
+  return (
+    <Pressable style={[styles.fill, styles.videoPoster]} onPress={() => setStarted(true)} accessibilityRole="button" accessibilityLabel="Lire la vidéo">
+      <Text style={styles.posterPlay}>▶</Text>
+    </Pressable>
+  );
+}
+
+// Glue each side of a "A - B" range with no-break spaces so it only wraps at the dash.
+const keepRangeParts = (date: string) =>
+  date.split(' - ').map((part) => part.replace(/ /g, '\u00a0')).join(' - ');
 
 function Bullet({ children }: { children: string }) {
   return (
@@ -70,7 +86,7 @@ function Entry({ entry, wide }: { entry: EntryData; wide: boolean }) {
   return (
     <Card wide={wide}>
       <Text style={[styles.date, wide && styles.dateWide]} maxFontSizeMultiplier={1.3}>
-        {entry.date}
+        {keepRangeParts(entry.date)}
       </Text>
       <View style={styles.entryBody}>
         <View style={styles.header}>
@@ -90,6 +106,15 @@ function Entry({ entry, wide }: { entry: EntryData; wide: boolean }) {
             {entry.video && <Video source={entry.video} />}
           </View>
         )}
+        {entry.certificate && Platform.OS === 'web' && (
+          <Pressable
+            onPress={() => Linking.openURL(Image.resolveAssetSource(entry.certificate!)?.uri ?? '')}
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.certLink, pressed && styles.pressed]}
+          >
+            <Text style={styles.certLabel}>Voir le certificat ↗</Text>
+          </Pressable>
+        )}
         {entry.description && <Text style={styles.text}>{entry.description}</Text>}
         {entry.bullets?.map((bullet) => (
           <Bullet key={bullet}>{bullet}</Bullet>
@@ -99,18 +124,24 @@ function Entry({ entry, wide }: { entry: EntryData; wide: boolean }) {
   );
 }
 
-// Fades in on mount, staggered by index. shortcut: not scroll-triggered, upgrade with IntersectionObserver if wanted.
+// Fades in when first laid out, staggered by index. shortcut: not scroll-triggered, upgrade with IntersectionObserver if wanted.
 function FadeIn({ index, onLayout, children }: { index: number; onLayout: (y: number) => void; children: React.ReactNode }) {
   const anim = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
+  const started = useRef(false);
+  const start = () => {
+    if (started.current) return;
+    started.current = true;
     AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
       if (reduce) return anim.setValue(1);
       Animated.timing(anim, { toValue: 1, duration: 400, delay: index * 120, useNativeDriver: Platform.OS !== 'web' }).start();
     });
-  }, [anim, index]);
+  };
   return (
     <Animated.View
-      onLayout={(e) => onLayout(e.nativeEvent.layout.y)}
+      onLayout={(e) => {
+        onLayout(e.nativeEvent.layout.y);
+        start();
+      }}
       style={{ opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }}
     >
       {children}
@@ -132,10 +163,10 @@ function Section({ section, wide }: { section: SectionData; wide: boolean }) {
       {section.text?.map(([label, value]) => (
         <Card key={label} wide={wide}>
           <Text style={[styles.date, wide && styles.dateWide]}>{label}</Text>
-          <Text style={[styles.text, styles.entryBody]}>{value}</Text>
+          <Text style={[styles.text, styles.entryBody, styles.plain]}>{value}</Text>
         </Card>
       ))}
-      {section.plain && <Text style={styles.text}>{section.plain}</Text>}
+      {section.plain && <Text style={[styles.text, styles.plain]}>{section.plain}</Text>}
     </View>
   );
 }
@@ -147,54 +178,103 @@ export default function App() {
     Inter_600SemiBold,
     Inter_700Bold,
   });
-  const wide = useWindowDimensions().width >= WIDE;
+  const { width, height } = useWindowDimensions();
+  const wide = width >= WIDE;
+  const sidebar = width >= SIDEBAR;
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [showTop, setShowTop] = useState(false);
+  const [active, setActive] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
   const sectionY = useRef<Record<string, number>>({}).current;
   if (!loaded) return null;
 
+  const hero = (
+    <View style={[styles.hero, sidebar && styles.heroSide]}>
+      <Text style={[styles.name, sidebar && styles.nameSide]}>{name}</Text>
+      <Text style={styles.tagline}>{tagline}</Text>
+      <View style={[styles.links, !sidebar && styles.linksRow]}>
+        {[
+          { icon: 'envelope', label: email, url: `mailto:${email}` },
+          { icon: 'linkedin-square', label: 'LinkedIn', url: linkedin },
+        ].map(({ icon, label, url }) => (
+          <Pressable
+            key={icon}
+            style={({ pressed, hovered }: any) => [styles.linkButton, hovered && styles.linkHover, pressed && styles.pressed]}
+            onPress={() => Linking.openURL(url)}
+            accessibilityRole="link"
+          >
+            <FontAwesome name={icon as 'envelope' | 'linkedin-square'} size={18} color={colors.title} />
+            <Text style={styles.linkLabel}>{label}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+  const nav = (
+    <View style={styles.nav}>
+      {sections.map((section, i) => (
+        <Pressable
+          key={section.title}
+          style={styles.navItem}
+          onPress={() => {
+            setMenuOpen(false);
+            scrollRef.current?.scrollTo({ y: (sectionY[section.title] ?? 0) - 16, animated: true });
+          }}
+          accessibilityRole="link"
+        >
+          {({ hovered }: { hovered?: boolean } & { pressed: boolean }) => (
+            <>
+              <View style={[styles.dash, i === active && styles.dashActive, hovered && i !== active && styles.dashHover]} />
+              <Text style={[styles.navLabel, (i === active || hovered) && styles.navLabelActive]}>{section.title}</Text>
+            </>
+          )}
+        </Pressable>
+      ))}
+    </View>
+  );
+
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.screen}>
+      <SafeAreaView style={[styles.screen, sidebar && styles.screenRow]}>
         <StatusBar style="light" />
+        {sidebar && (
+          <View style={styles.sidebar}>
+            {hero}
+            {nav}
+          </View>
+        )}
         <ScrollView
           ref={scrollRef}
-          contentContainerStyle={styles.content}
+          style={styles.fill}
+          // bottom padding lets the last (short) section scroll up to the top, otherwise its link can't reach it
+          contentContainerStyle={[styles.content, { paddingBottom: height - 200 }]}
           scrollEventThrottle={100}
-          onScroll={(e) => setShowTop(e.nativeEvent.contentOffset.y > 600)}
-          stickyHeaderIndices={[1]}
+          onScroll={(e) => {
+            const y = e.nativeEvent.contentOffset.y;
+            setShowTop(y > 600);
+            setActive(sections.reduce((a, sec, i) => ((sectionY[sec.title] ?? Infinity) <= y + 120 ? i : a), 0));
+          }}
         >
-          <View style={styles.hero}>
-            <Text style={styles.name}>{name}</Text>
-            <Text style={styles.tagline}>{tagline}</Text>
-            <Pressable
-              style={({ pressed }) => [styles.linkButton, pressed && styles.pressed]}
-              onPress={() => Linking.openURL(`mailto:${email}`)}
-              accessibilityRole="link"
-            >
-              <Text style={styles.linkLabel}>{email}</Text>
-            </Pressable>
-          </View>
-          <View style={styles.nav}>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.navRow}>
-              {sections.map((section) => (
-                <Pressable
-                  key={section.title}
-                  style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
-                  onPress={() => scrollRef.current?.scrollTo({ y: (sectionY[section.title] ?? 0) - 56, animated: true })}
-                  accessibilityRole="link"
-                >
-                  <Text style={styles.chipLabel}>{section.title}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
+          {!sidebar && hero}
           {sections.map((section, i) => (
             <FadeIn key={section.title} index={i} onLayout={(y) => (sectionY[section.title] = y)}>
               <Section section={section} wide={wide} />
             </FadeIn>
           ))}
         </ScrollView>
+        {!sidebar && (
+          <>
+            {menuOpen && <View style={styles.menu}>{nav}</View>}
+            <Pressable
+              style={({ pressed }) => [styles.menuButton, pressed && styles.pressed]}
+              onPress={() => setMenuOpen((o) => !o)}
+              accessibilityRole="button"
+              accessibilityLabel="Menu des sections"
+            >
+              <Text style={styles.topLabel}>{menuOpen ? '✕' : '☰'}</Text>
+            </Pressable>
+          </>
+        )}
         {showTop && (
           <Pressable
             style={({ pressed }) => [styles.topButton, pressed && styles.pressed]}
@@ -212,34 +292,52 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 24, paddingBottom: 72, maxWidth: 880, width: '100%', alignSelf: 'center' },
+  content: { padding: 24, paddingBottom: 72, maxWidth: 1040, width: '100%', alignSelf: 'center' },
 
   hero: { paddingTop: 64, paddingBottom: 32, gap: 8, alignItems: 'flex-start' },
   name: { color: colors.title, fontFamily: font.display, fontSize: 48, lineHeight: 54, letterSpacing: -1.5 },
   tagline: { color: colors.muted, fontFamily: font.bodyItalic, fontSize: 18, lineHeight: 26, marginBottom: 12 },
+  links: { alignSelf: 'flex-start', gap: 8 }, // buttons stretch to the widest one
+  linksRow: { flexDirection: 'row', flexWrap: 'wrap' },
   linkButton: {
-    minHeight: 36,
-    paddingHorizontal: 14,
-    justifyContent: 'center',
-    borderRadius: 18,
-    backgroundColor: colors.accent,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.accent,
     cursor: 'pointer',
   },
+  linkHover: { backgroundColor: colors.accent },
   linkLabel: { color: colors.title, fontFamily: font.bodyBold, fontSize: 13 },
   pressed: { opacity: 0.6 },
 
-  nav: { backgroundColor: colors.background, borderBottomWidth: 1, borderBottomColor: colors.rule },
-  navRow: { gap: 8, paddingVertical: 8 },
-  chip: {
-    minHeight: 40,
-    paddingHorizontal: 14,
-    justifyContent: 'center',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: colors.rule,
-    cursor: 'pointer',
+  screenRow: { flexDirection: 'row' },
+  sidebar: { width: 300, padding: 32, paddingTop: 56, gap: 48, borderRightWidth: 1, borderRightColor: colors.rule },
+  heroSide: { paddingTop: 0, paddingBottom: 0 },
+  nameSide: { fontSize: 36, lineHeight: 42 },
+  nav: { gap: 4 },
+  navItem: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 36, cursor: 'pointer' },
+  navLabel: { color: colors.muted, fontFamily: font.body, fontSize: 14 },
+  navLabelActive: { color: colors.title, fontFamily: font.bodyBold },
+  dash: { width: 14, height: 2, borderRadius: 1, backgroundColor: '#444' },
+  dashHover: { width: 20, backgroundColor: colors.muted },
+  dashActive: { width: 28, backgroundColor: colors.accent },
+  menu: {
+    position: 'absolute', left: 20, bottom: 76, padding: 16, borderRadius: 14, borderWidth: 1,
+    borderColor: colors.rule, backgroundColor: colors.surface, boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
   },
-  chipLabel: { color: colors.text, fontFamily: font.body, fontSize: 13 },
+  menuButton: {
+    position: 'absolute', left: 20, bottom: 20, minHeight: 44, paddingHorizontal: 18, justifyContent: 'center',
+    borderRadius: 22, borderWidth: 1, borderColor: colors.accent, backgroundColor: colors.background,
+    boxShadow: '0 4px 14px rgba(0,0,0,0.5)', cursor: 'pointer',
+  },
+
+  plain: { maxWidth: '100%' }, // full width instead of the 620px reading column
+  certLink: { alignSelf: 'flex-start', cursor: 'pointer' },
+  certLabel: { color: colors.link, fontFamily: font.body, fontSize: 14 },
 
   section: { marginTop: 56 },
   sectionHeader: { flexDirection: 'row', alignItems: 'baseline', gap: 14 },
@@ -257,7 +355,7 @@ const styles = StyleSheet.create({
     borderColor: colors.rule,
     backgroundColor: colors.surface,
   },
-  entryWide: { flexDirection: 'row', gap: 24 },
+  entryWide: { flexDirection: 'row', gap: 12 },
   entryBody: { flex: 1, gap: 8 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 },
   headerText: { flex: 1, gap: 2 },
@@ -288,6 +386,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#000', borderWidth: 2, borderColor: colors.accent,
   },
   fill: { width: '100%', height: '100%' },
+  videoPoster: { alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
+  posterPlay: { color: colors.link, fontSize: 40 },
 
   topButton: {
     position: 'absolute',
@@ -303,5 +403,5 @@ const styles = StyleSheet.create({
     boxShadow: '0 4px 14px rgba(0,0,0,0.5)',
     cursor: 'pointer',
   },
-  topLabel: { color: colors.link, fontFamily: font.mono, fontSize: 13 },
+  topLabel: { color: colors.link, fontFamily: font.body, fontSize: 13 },
 });

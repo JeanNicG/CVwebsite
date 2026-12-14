@@ -9,6 +9,7 @@ export type EntryData = {
   logo?: ImageSourcePropType;
   picture?: ImageSourcePropType;
   video?: number;
+  certificate?: ImageSourcePropType; // opened in a new tab via a "Voir le certificat" link
 };
 
 export type SectionData = {
@@ -26,6 +27,7 @@ const img = {
   uds: require('./assets/images/udsLogo.png'),
   montmorency: require('./assets/images/CollegeMontmorencyLogo.png'),
   udemy: require('./assets/images/udemyLogo.png'),
+  udemyCertificate: require('./assets/images/udemyCertificate.jpg'),
   cgi: require('./assets/images/cgi.png'),
   djob: require('./assets/images/djob_logo.png'),
   novaBus: require('./assets/images/NovaBuslogo.png'),
@@ -40,8 +42,9 @@ const video = {
 };
 
 export const name = 'Jean-Nicolas Gosselin';
-export const tagline = 'Étudiant en génie informatique · Université de Sherbrooke';
+export const tagline = 'Génie informatique · Université de Sherbrooke';
 export const email = 'gosj2008@usherbrooke.ca';
+export const linkedin = 'https://www.linkedin.com/in/jean-nicolas-gosselin-a52405301';
 
 export const sections: SectionData[] = [
   {
@@ -64,16 +67,19 @@ export const sections: SectionData[] = [
         subtitle: 'Udemy',
         date: '2025',
         logo: img.udemy,
+        certificate: img.udemyCertificate,
       },
     ],
   },
   {
     title: 'Compétences',
     text: [
-      ['Langages de programmation', 'C++, C, Python, Java, SQL, JavaScript, Rust, React, Angular'],
+      ['Langages de programmation', 'C++, C, Rust, Python, Java, SQL, JavaScript, TypeScript, Dart'],
+      ['Frameworks', 'Angular, React Native (Expo), Flutter, Spring Boot, Qt, Axum'],
+      ['Embarqué', 'STM32 (HAL), ESP32 (HAL), FreeRTOS'],
       ['Bureautique', 'Word, Excel, PowerPoint, Teams, Jira, LaTeX'],
-      ['Linguistiques', 'Français, Anglais'],
-      ['Autres', 'AutoCAD, SolidWorks, Altium, Git, Qt Creator, Docker, AWS, PowerBI, Méthode Agile'],
+      ['Langues', 'Français, Anglais'],
+      ['Autres', 'AutoCAD, SolidWorks, Altium, Git, Docker, AWS, ADO, Power Apps, Méthodologie Agile '],
     ],
   },
   {
@@ -226,6 +232,6 @@ export const sections: SectionData[] = [
   {
     title: 'Loisirs et Intérêts',
     plain:
-      'Natation - Entraînement en salle - Ski - Escalade - Vélo - Course - Volleyball - Badminton - Cuisine',
+      'Natation - Gym - Ski - Escalade - Vélo - Course - Volleyball - Badminton - Cuisine',
   },
 ];
