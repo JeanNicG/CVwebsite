@@ -4,7 +4,7 @@ services:
     container_name: cvwebsite
     restart: unless-stopped
     volumes:
-      - /home/jean/docker/website/cvWebsite/html:/usr/share/nginx/html:ro
+      - /home/jean/docker/website/cvApp/html:/usr/share/nginx/html:ro
     networks:
       - web
 
