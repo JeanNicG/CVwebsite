@@ -15,6 +15,7 @@ export type Palette = {
   logoTile: string;
   mediaBackdrop: string;
   navDash: string;
+  shadow: string;
   statusBar: 'light' | 'dark';
 };
 
@@ -25,13 +26,14 @@ export const palettes: Record<ThemeName, Palette> = {
     text: '#e0e0e0',
     title: '#fafafa',
     muted: '#a0a0a0',
-    accent: '#338bd5',
-    link: '#90caf9',
+    accent: '#e0a526',
+    link: '#f2c15d',
     rule: '#2c2c2c',
     hover: '#333333',
     logoTile: '#f5f5f5',
     mediaBackdrop: '#000000',
     navDash: '#444444',
+    shadow: 'rgba(0,0,0,0.5)',
     statusBar: 'light',
   },
   light: {
@@ -40,13 +42,14 @@ export const palettes: Record<ThemeName, Palette> = {
     text: '#3a3a3a',
     title: '#111111',
     muted: '#6b6b6b',
-    accent: '#1c6fb8',
-    link: '#1565c0',
+    accent: '#b4570a',
+    link: '#8f4608',
     rule: '#e0e0e0',
     hover: '#ececec',
     logoTile: '#f5f5f5',
     mediaBackdrop: '#000000',
     navDash: '#c4c4c4',
+    shadow: 'rgba(0,0,0,0.14)',
     statusBar: 'dark',
   },
   everforest: {
@@ -62,6 +65,7 @@ export const palettes: Record<ThemeName, Palette> = {
     logoTile: '#f3ead3',
     mediaBackdrop: '#232a2e',
     navDash: '#475258',
+    shadow: 'rgba(0,0,0,0.4)',
     statusBar: 'light',
   },
 };
@@ -69,8 +73,8 @@ export const palettes: Record<ThemeName, Palette> = {
 export const DEFAULT_THEME: ThemeName = 'everforest';
 
 export const font = {
-  display: 'Inter_700Bold',
-  displayBold: 'Inter_600SemiBold',
+  display: 'BricolageGrotesque_700Bold',
+  displayBold: 'BricolageGrotesque_600SemiBold',
   body: 'Inter_400Regular',
   bodyItalic: 'Inter_400Regular_Italic',
   bodyBold: 'Inter_600SemiBold',
@@ -116,16 +120,18 @@ export const radius = {
   small: 8,
   medium: 12,
   large: 14,
-  xlarge: 16,
   pill: 22,
 };
 
 export const borderWidth = { thin: 1, thick: 2 };
 
 export const shadow = {
-  floating: '0 4px 14px rgba(0,0,0,0.5)',
-  popover: '0 8px 24px rgba(0,0,0,0.5)',
+  floating: (colors: Palette) => `0 4px 14px ${colors.shadow}`,
+  popover: (colors: Palette) => `0 8px 24px ${colors.shadow}`,
 };
+
+export const focusRing = (colors: Palette) =>
+  ({ outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 }) as const;
 
 export const layout = {
   wideBreakpoint: 640, // at/above this width the entry date moves to a left column

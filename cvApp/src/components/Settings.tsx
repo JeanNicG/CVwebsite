@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, font, fontSize, radius, space, type Palette, type ThemeName } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, radius, space, type Palette, type ThemeName } from '../theme';
 import { ThemePicker } from './ThemePicker';
 
 type Props = { lang: Lang; onToggleLang: () => void; themeLabels: Record<ThemeName, string> };
@@ -14,7 +14,7 @@ export const Settings = ({ lang, onToggleLang, themeLabels }: Props) => {
         onPress={onToggleLang}
         accessibilityRole="button"
         accessibilityLabel={lang === 'fr' ? 'English' : 'Français'}
-        style={({ pressed }) => [styles.langButton, pressed && common.pressed]}
+        style={({ pressed, focused }: any) => [styles.langButton, pressed && common.pressed, focused && styles.focused]}
       >
         <Text style={styles.langLabel}>{lang === 'fr' ? 'EN' : 'FR'}</Text>
       </Pressable>
@@ -26,6 +26,7 @@ export const Settings = ({ lang, onToggleLang, themeLabels }: Props) => {
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
     settings: { flexDirection: 'row', alignItems: 'center', gap: space.xxl },
+    focused: focusRing(colors),
     langButton: {
       paddingVertical: space.sm,
       paddingHorizontal: space.xl,

@@ -2,11 +2,12 @@ import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { email, linkedin, name } from '../data/profile';
 import type { ReactNode } from 'react';
+import { SignalTrace } from './SignalTrace';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
 
 const ICON_SIZE = 18;
-const NAME_LETTER_SPACING = -1.5;
+const NAME_LETTER_SPACING = -1;
 const HERO_PADDING_TOP = 64;
 const HERO_PADDING_BOTTOM = space.jumbo;
 
@@ -23,12 +24,18 @@ export const Hero = ({ tagline, sidebar, children }: Props) => {
   return (
     <View style={[styles.hero, sidebar && styles.heroInSidebar]}>
       <Text style={[styles.name, sidebar && styles.nameInSidebar]}>{name}</Text>
+      <SignalTrace />
       <Text style={styles.tagline}>{tagline}</Text>
       <View style={[styles.links, !sidebar && styles.linksRow]}>
         {contactLinks.map(({ icon, label, url }) => (
           <Pressable
             key={icon}
-            style={({ pressed, hovered }: any) => [styles.linkButton, hovered && styles.linkButtonHovered, pressed && common.pressed]}
+            style={({ pressed, hovered, focused }: any) => [
+              styles.linkButton,
+              hovered && styles.linkButtonHovered,
+              pressed && common.pressed,
+              focused && styles.focused,
+            ]}
             onPress={() => Linking.openURL(url)}
             accessibilityRole="link"
           >
@@ -44,7 +51,7 @@ export const Hero = ({ tagline, sidebar, children }: Props) => {
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
-    hero: { paddingTop: HERO_PADDING_TOP, paddingBottom: HERO_PADDING_BOTTOM, gap: space.md, alignItems: 'flex-start' },
+    hero: { paddingTop: HERO_PADDING_TOP, paddingBottom: HERO_PADDING_BOTTOM, gap: space.xl, alignItems: 'flex-start' },
     heroInSidebar: { paddingTop: 0, paddingBottom: 0 },
     name: {
       color: colors.title,
@@ -71,9 +78,10 @@ const createStyles = (colors: Palette) =>
       gap: space.lg,
       borderRadius: radius.small,
       borderWidth: borderWidth.thin,
-      borderColor: colors.accent,
+      borderColor: colors.rule,
       cursor: 'pointer',
     },
-    linkButtonHovered: { backgroundColor: colors.hover },
+    linkButtonHovered: { backgroundColor: colors.hover, borderColor: colors.accent },
+    focused: focusRing(colors),
     buttonLabel: { color: colors.title, fontFamily: font.bodyBold, fontSize: fontSize.small },
   });

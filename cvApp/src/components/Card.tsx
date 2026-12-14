@@ -4,7 +4,6 @@ import { useThemedStyles } from '../ThemeProvider';
 import { borderWidth, font, fontSize, layout, lineHeight, radius, space, type Palette } from '../theme';
 
 const DATE_MAX_FONT_SCALE = 1.3;
-const DATE_LETTER_SPACING = 0.8;
 const PADDING = space.xxxl;
 
 type Props = { wide: boolean; date: string; children: ReactNode };
@@ -36,11 +35,9 @@ const createStyles = (colors: Palette) =>
     cardWide: { flexDirection: 'row', gap: space.xl },
     date: {
       color: colors.muted,
-      fontFamily: font.bodyBold,
-      fontSize: fontSize.caption,
+      fontFamily: font.displayBold,
+      fontSize: fontSize.small,
       lineHeight: lineHeight.caption,
-      letterSpacing: DATE_LETTER_SPACING,
-      textTransform: 'uppercase',
       fontVariant: ['tabular-nums'],
     },
     dateWide: { width: layout.dateColumnWidth },

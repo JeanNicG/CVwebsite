@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useThemedStyles } from '../ThemeProvider';
-import { font, fontSize, space, type Palette } from '../theme';
+import { focusRing, font, fontSize, space, type Palette } from '../theme';
 
 const DASH_HEIGHT = 2;
 const DASH_WIDTH = { idle: 14, hovered: 20, active: 28 };
@@ -15,12 +15,12 @@ export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
       {titles.map((title, index) => {
         const isActive = index === activeIndex;
         return (
-          <Pressable key={title} style={styles.item} onPress={() => onSelect(index)} accessibilityRole="link">
-            {({ hovered }: { hovered?: boolean } & { pressed: boolean }) => (
-              <>
+          <Pressable key={title} style={styles.pressable} onPress={() => onSelect(index)} accessibilityRole="link">
+            {({ hovered, focused }: any) => (
+              <View style={[styles.item, focused && styles.focused]}>
                 <View style={[styles.dash, isActive && styles.dashActive, hovered && !isActive && styles.dashHovered]} />
                 <Text style={[styles.label, (isActive || hovered) && styles.labelHighlighted]}>{title}</Text>
-              </>
+              </View>
             )}
           </Pressable>
         );
@@ -32,7 +32,9 @@ export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
     nav: { gap: space.xs },
-    item: { flexDirection: 'row', alignItems: 'center', gap: space.xl, minHeight: ITEM_MIN_HEIGHT, cursor: 'pointer' },
+    pressable: { cursor: 'pointer' },
+    focused: focusRing(colors),
+    item: { flexDirection: 'row', alignItems: 'center', gap: space.xl, minHeight: ITEM_MIN_HEIGHT },
     label: { color: colors.muted, fontFamily: font.body, fontSize: fontSize.label },
     labelHighlighted: { color: colors.title, fontFamily: font.bodyBold },
     dash: { width: DASH_WIDTH.idle, height: DASH_HEIGHT, borderRadius: DASH_HEIGHT / 2, backgroundColor: colors.navDash },

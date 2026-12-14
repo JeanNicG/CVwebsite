@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, palettes, space, type Palette, type ThemeName } from '../theme';
+import { borderWidth, common, focusRing, palettes, space, type Palette, type ThemeName } from '../theme';
 
 const SWATCH_SIZE = 28;
 const SWATCH_DOT_SIZE = 12;
@@ -20,11 +20,12 @@ export const ThemePicker = ({ labels }: { labels: Record<ThemeName, string> }) =
           accessibilityRole="button"
           accessibilityLabel={labels[name]}
           accessibilityState={{ selected: name === themeName }}
-          style={({ pressed }) => [
+          style={({ pressed, focused }: any) => [
             styles.swatch,
             { backgroundColor: palettes[name].background },
             name === themeName && styles.swatchSelected,
             pressed && common.pressed,
+            focused && styles.focused,
           ]}
         >
           <View style={[styles.dot, { backgroundColor: palettes[name].accent }]} />
@@ -47,6 +48,7 @@ const createStyles = (colors: Palette) =>
       borderColor: colors.muted,
       cursor: 'pointer',
     },
+    focused: focusRing(colors),
     swatchSelected: { borderColor: colors.accent },
     dot: { width: SWATCH_DOT_SIZE, height: SWATCH_DOT_SIZE, borderRadius: SWATCH_DOT_SIZE / 2 },
   });

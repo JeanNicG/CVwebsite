@@ -1,7 +1,7 @@
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EntryData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { bodyText, borderWidth, common, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
+import { bodyText, borderWidth, common, focusRing, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
 import { Card } from './Card';
 import { Video } from './Video';
 
@@ -35,7 +35,7 @@ const CertificateLink = ({ certificate, label }: { certificate: NonNullable<Entr
     <Pressable
       onPress={() => Linking.openURL(Image.resolveAssetSource(certificate)?.uri ?? '')}
       accessibilityRole="link"
-      style={({ pressed }) => [styles.certificateLink, pressed && common.pressed]}
+      style={({ pressed, focused }: any) => [styles.certificateLink, pressed && common.pressed, focused && styles.focused]}
     >
       <Text style={styles.certificateLabel}>{label}</Text>
     </Pressable>
@@ -88,22 +88,23 @@ const createStyles = (colors: Palette) =>
       borderRadius: radius.medium,
       overflow: 'hidden',
       backgroundColor: colors.logoTile,
-      borderWidth: borderWidth.thick,
-      borderColor: colors.accent,
+      borderWidth: borderWidth.thin,
+      borderColor: colors.rule,
     },
     mediaBox: {
       width: '100%',
       maxWidth: MEDIA_MAX_WIDTH,
       aspectRatio: MEDIA_ASPECT_RATIO,
-      borderRadius: radius.xlarge,
+      borderRadius: radius.medium,
       overflow: 'hidden',
       backgroundColor: colors.mediaBackdrop,
-      borderWidth: borderWidth.thick,
-      borderColor: colors.accent,
+      borderWidth: borderWidth.thin,
+      borderColor: colors.rule,
     },
+    focused: focusRing(colors),
     certificateLink: { alignSelf: 'flex-start', cursor: 'pointer' },
     certificateLabel: { color: colors.link, fontFamily: font.body, fontSize: fontSize.label },
     bulletRow: { flexDirection: 'row', gap: space.lg },
     bulletText: { flex: 1 },
-    bulletMarker: { color: colors.accent, marginTop: space.hair, maxWidth: undefined },
+    bulletMarker: { color: colors.muted, marginTop: space.hair, maxWidth: undefined },
   });

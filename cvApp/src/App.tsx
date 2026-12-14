@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import { Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+import { BricolageGrotesque_600SemiBold, BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque';
+import { Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { FadeIn } from './components/FadeIn';
 import { FLOATING_BUTTON_HEIGHT, FLOATING_BUTTON_MARGIN, FloatingButton } from './components/FloatingButton';
 import { Hero } from './components/Hero';
@@ -25,7 +26,13 @@ const MENU_GAP_ABOVE_BUTTON = space.xl;
 const CvScreen = () => {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
-  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, Inter_700Bold });
+  const [fontsLoaded] = useFonts({
+    Inter_400Regular,
+    Inter_400Regular_Italic,
+    Inter_600SemiBold,
+    BricolageGrotesque_600SemiBold,
+    BricolageGrotesque_700Bold,
+  });
   const { width, height } = useWindowDimensions();
   const wide = width >= layout.wideBreakpoint;
   const sidebar = width >= layout.sidebarBreakpoint;
@@ -80,11 +87,11 @@ const CvScreen = () => {
       {!sidebar && (
         <>
           {menuOpen && <View style={styles.menu}>{nav}</View>}
-          <FloatingButton side="left" label={menuOpen ? '✕' : '☰'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
+          <FloatingButton side="left" icon={menuOpen ? 'times' : 'bars'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
         </>
       )}
       {scroll.showBackToTop && (
-        <FloatingButton side="right" label={wide ? ui.topShort : '↑'} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
+        <FloatingButton side="right" icon="arrow-up" label={wide ? ui.topShort : undefined} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
       )}
     </SafeAreaView>
   );
@@ -123,6 +130,6 @@ const createStyles = (colors: Palette) =>
       borderWidth: borderWidth.thin,
       borderColor: colors.rule,
       backgroundColor: colors.surface,
-      boxShadow: shadow.popover,
+      boxShadow: shadow.popover(colors),
     },
   });
