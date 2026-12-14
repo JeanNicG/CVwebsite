@@ -1,0 +1,25 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export type Lang = 'fr' | 'en';
+
+export type EntryData = {
+  title: string;
+  subtitle?: string;
+  description?: string;
+  bullets?: string[];
+  date: string;
+  logo?: ImageSourcePropType;
+  picture?: ImageSourcePropType;
+  video?: number;
+  certificate?: ImageSourcePropType; // opened in a new tab via a "View certificate" link
+};
+
+export type SectionData = {
+  title: string;
+  intro?: string;
+  entries?: EntryData[];
+  text?: [label: string, value: string][];
+  plain?: string;
+};
+
+export type Media = Pick<EntryData, 'logo' | 'picture' | 'video' | 'certificate'>;

@@ -1,0 +1,196 @@
+{
+  "tagline": "Computer Engineering · Université de Sherbrooke",
+  "ui": {
+    "certificate": "View certificate ↗",
+    "menu": "Section menu",
+    "top": "Back to top",
+    "topShort": "↑ top"
+  },
+  "sections": [
+    {
+      "title": "Education and Training",
+      "entries": [
+        {
+          "title": "Bachelor's degree in Computer Engineering (co-op program)",
+          "subtitle": "Université de Sherbrooke",
+          "date": "2023-2027"
+        },
+        {
+          "title": "College diploma in Natural Sciences (DEC)",
+          "subtitle": "Collège Montmorency",
+          "date": "2021-2023"
+        },
+        {
+          "title": "Ultimate AWS Certified Developer Associate 2025 DVA-C02 | 32 hours",
+          "subtitle": "Udemy",
+          "date": "2025"
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "text": [
+        [
+          "Programming languages",
+          "C++, C, Rust, Python, Java, SQL, JavaScript, TypeScript, Dart"
+        ],
+        [
+          "Frameworks",
+          "Angular, React Native (Expo), Flutter, Spring Boot, Qt, Axum"
+        ],
+        [
+          "Embedded",
+          "STM32 (HAL), ESP32 (HAL), FreeRTOS"
+        ],
+        [
+          "Office tools",
+          "Word, Excel, PowerPoint, Teams, Jira, LaTeX"
+        ],
+        [
+          "Languages",
+          "French, English"
+        ],
+        [
+          "Other",
+          "AutoCAD, SolidWorks, Altium, Git, Docker, AWS, ADO, Power Apps, Agile methodology"
+        ]
+      ]
+    },
+    {
+      "title": "Professional Experience",
+      "entries": [
+        {
+          "title": "Full Stack Developer",
+          "subtitle": "CGI",
+          "description": "Full-Stack developer (Angular/Node.js) working on web application design, quality-control process innovation and performance optimization.",
+          "bullets": [
+            "Designed and built end-to-end web features using the MEAN stack.",
+            "Wrote, ran and maintained automated test suites with Playwright to ensure the stability and performance of deliverables.",
+            "Architected and fully integrated a new agentic QA system coupled with Playwright, improving test coverage and automated validation."
+          ],
+          "date": "01/2026-04/2026"
+        },
+        {
+          "title": "Full Stack Developer",
+          "subtitle": "Djob",
+          "description": "Full-Stack developer (React/Flutter/Node.js) at a growing startup, responsible for the technical evolution and rollout of new features for a recruitment platform.",
+          "bullets": [
+            "Designed the full application architecture, from the frontend interface down to the database model.",
+            "Migrated the entire infrastructure and services to new servers.",
+            "Deployed the mobile application on Android and iOS."
+          ],
+          "date": "01/2026-04/2026"
+        },
+        {
+          "title": "Embedded Control Systems Intern",
+          "subtitle": "Nova Bus",
+          "description": "Embedded development for a CAN-bus telemetry system on buses.",
+          "bullets": [
+            "Validated algorithms and functions on vehicles or test benches.",
+            "Built supporting applications and tools to automate development and validation activities.",
+            "Built data extraction and processing tools with AWS and PowerBI."
+          ],
+          "date": "05/2025-08/2025"
+        },
+        {
+          "title": "DevOps Developer",
+          "subtitle": "Wolters Kluwer",
+          "description": "Automated and optimized continuous software delivery while keeping the existing system stable.",
+          "bullets": [
+            "Maintained and managed application servers in a production environment.",
+            "Created and optimized CI/CD pipelines with Jenkins and Azure DevOps in YAML.",
+            "Wrote automation scripts to make processes more efficient."
+          ],
+          "date": "09/2024-12/2024"
+        }
+      ]
+    },
+    {
+      "title": "Academic Projects",
+      "entries": [
+        {
+          "title": "Underwater acoustic communication project",
+          "description": "Built an underwater acoustic communication prototype in partnership with Aquawave for their system that keeps commercial fishing gear from touching the seabed.",
+          "bullets": [
+            "Fully designed the communication protocol and its test benches.",
+            "Embedded development of error detection and correction.",
+            "Project management and budget planning for a major engineering design project."
+          ],
+          "date": "Summer 2026 - Winter 2027"
+        },
+        {
+          "title": "Image processing unit design project",
+          "description": "Designed an image processing unit for a video game console in VHDL on FPGA.",
+          "bullets": [
+            "Planning, tracking and team coordination using a structured methodology.",
+            "Simulated mass-market product: requirements and specifications definition.",
+            "Computer system design on FPGA with hardware, firmware and user interface integration."
+          ],
+          "date": "Winter 2025"
+        },
+        {
+          "title": "Weather website project",
+          "description": "Built a website to compare and visualize weather data from amateur stations and Environment Canada.",
+          "bullets": [
+            "Developed with Java, HTML, JavaScript and CSS",
+            "Built a PostgreSQL database",
+            "Containerized with Docker"
+          ],
+          "date": "Summer 2024"
+        },
+        {
+          "title": "Video game project",
+          "description": "Designed a video game and a game controller.",
+          "bullets": [
+            "PCB design with Altium",
+            "Development in C++",
+            "User interface built with Qt Creator"
+          ],
+          "date": "Winter 2024"
+        },
+        {
+          "title": "Plant-watering robot project",
+          "description": "Designed a robot that moves from plant to plant and waters them according to the detected soil moisture.",
+          "bullets": [
+            "Microcontroller programming in C++",
+            "Electronic component assembly",
+            "Project management"
+          ],
+          "date": "Fall 2023"
+        }
+      ]
+    },
+    {
+      "title": "Awards",
+      "intro": "Hydro-Québec Expo-Science projects:",
+      "entries": [
+        {
+          "title": "The power of algorithms, CRIQ Innovative Manufacturer Award",
+          "bullets": [
+            "Used Python and C# implementations to swap faces in a video.",
+            "Learned to use AI models for emotion and image recognition in a science-outreach project."
+          ],
+          "date": "2019"
+        },
+        {
+          "title": "The ion engine",
+          "bullets": [
+            "Built a simplified ion engine to evaluate the parameters that influence its performance."
+          ],
+          "date": "2018"
+        },
+        {
+          "title": "Extraterrestrial bacteria, Hydro-Québec First Prize",
+          "bullets": [
+            "Seeded aerobic and anaerobic bacteria cultures on Petri dishes and evaluated their growth under several conditions for an experimental project."
+          ],
+          "date": "2017"
+        }
+      ]
+    },
+    {
+      "title": "Hobbies and Interests",
+      "plain": "Swimming - Gym - Skiing - Climbing - Cycling - Running - Volleyball - Badminton - Cooking"
+    }
+  ]
+}

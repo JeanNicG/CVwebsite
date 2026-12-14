@@ -1,0 +1,107 @@
+import { useMemo, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+import { FadeIn } from './components/FadeIn';
+import { FLOATING_BUTTON_HEIGHT, FLOATING_BUTTON_MARGIN, FloatingButton } from './components/FloatingButton';
+import { Hero } from './components/Hero';
+import { Nav } from './components/Nav';
+import { Section } from './components/Section';
+import { getCv } from './data/cv';
+import { useLang } from './hooks/useLang';
+import { SCROLL_EVENT_THROTTLE_MS, useScrollSpy } from './hooks/useScrollSpy';
+import { borderWidth, colors, common, layout, radius, shadow, space } from './theme';
+
+const SIDEBAR_PADDING_TOP = 56;
+const SIDEBAR_GAP = 48;
+// Bottom padding = viewport height minus this, so the last (short) section can scroll up to the top.
+const LAST_SECTION_VISIBLE_HEIGHT = 200;
+const MENU_GAP_ABOVE_BUTTON = space.xl;
+
+export default function App() {
+  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, Inter_700Bold });
+  const { width, height } = useWindowDimensions();
+  const wide = width >= layout.wideBreakpoint;
+  const sidebar = width >= layout.sidebarBreakpoint;
+  const { lang, toggleLang } = useLang();
+  const { tagline, sections, ui } = useMemo(() => getCv(lang), [lang]);
+  const scroll = useScrollSpy(sections.length);
+  const [menuOpen, setMenuOpen] = useState(false);
+  if (!fontsLoaded) return null;
+
+  const hero = <Hero tagline={tagline} lang={lang} onToggleLang={toggleLang} sidebar={sidebar} />;
+  const nav = (
+    <Nav
+      titles={sections.map((section) => section.title)}
+      activeIndex={scroll.activeSection}
+      onSelect={(index) => {
+        setMenuOpen(false);
+        scroll.scrollToSection(index);
+      }}
+    />
+  );
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={[styles.screen, sidebar && styles.screenRow]}>
+        <StatusBar style="light" />
+        {sidebar && (
+          <View style={styles.sidebar}>
+            {hero}
+            {nav}
+          </View>
+        )}
+        <ScrollView
+          ref={scroll.scrollRef}
+          style={common.fill}
+          contentContainerStyle={[styles.content, { paddingBottom: height - LAST_SECTION_VISIBLE_HEIGHT }]}
+          scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
+          onScroll={scroll.onScroll}
+        >
+          {!sidebar && hero}
+          {sections.map((section, index) => (
+            <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
+              <Section section={section} wide={wide} certificateLabel={ui.certificate} />
+            </FadeIn>
+          ))}
+        </ScrollView>
+        {!sidebar && (
+          <>
+            {menuOpen && <View style={styles.menu}>{nav}</View>}
+            <FloatingButton side="left" label={menuOpen ? '✕' : '☰'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
+          </>
+        )}
+        {scroll.showBackToTop && (
+          <FloatingButton side="right" label={wide ? ui.topShort : '↑'} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
+        )}
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+  screenRow: { flexDirection: 'row' },
+  content: { padding: space.huge, maxWidth: layout.contentMaxWidth, width: '100%', alignSelf: 'center' },
+  sidebar: {
+    width: layout.sidebarWidth,
+    padding: space.jumbo,
+    paddingTop: SIDEBAR_PADDING_TOP,
+    gap: SIDEBAR_GAP,
+    borderRightWidth: borderWidth.thin,
+    borderRightColor: colors.rule,
+  },
+  menu: {
+    position: 'absolute',
+    left: FLOATING_BUTTON_MARGIN,
+    bottom: FLOATING_BUTTON_MARGIN + FLOATING_BUTTON_HEIGHT + MENU_GAP_ABOVE_BUTTON,
+    padding: space.xxl,
+    borderRadius: radius.large,
+    borderWidth: borderWidth.thin,
+    borderColor: colors.rule,
+    backgroundColor: colors.surface,
+    boxShadow: shadow.popover,
+  },
+});

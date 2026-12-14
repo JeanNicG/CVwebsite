@@ -1,0 +1,97 @@
+import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { EntryData } from '../data/types';
+import { borderWidth, colors, common, font, fontSize, lineHeight, radius, space } from '../theme';
+import { Card } from './Card';
+import { Video } from './Video';
+
+const LOGO_WIDTH = 150;
+const LOGO_HEIGHT = 60;
+const MEDIA_MAX_WIDTH = 480;
+const MEDIA_ASPECT_RATIO = 16 / 9;
+const NO_BREAK_SPACE = ' ';
+const DATE_RANGE_SEPARATOR = ' - ';
+
+// Glue each side of a "A - B" range with no-break spaces so it only wraps at the dash.
+const keepRangeSidesTogether = (date: string) =>
+  date
+    .split(DATE_RANGE_SEPARATOR)
+    .map((side) => side.replace(/ /g, NO_BREAK_SPACE))
+    .join(DATE_RANGE_SEPARATOR);
+
+const Bullet = ({ children }: { children: string }) => (
+  <View style={styles.bulletRow}>
+    <Text style={[common.text, styles.bulletMarker]}>–</Text>
+    <Text style={[common.text, styles.bulletText]}>{children}</Text>
+  </View>
+);
+
+const CertificateLink = ({ certificate, label }: { certificate: NonNullable<EntryData['certificate']>; label: string }) => (
+  <Pressable
+    onPress={() => Linking.openURL(Image.resolveAssetSource(certificate)?.uri ?? '')}
+    accessibilityRole="link"
+    style={({ pressed }) => [styles.certificateLink, pressed && common.pressed]}
+  >
+    <Text style={styles.certificateLabel}>{label}</Text>
+  </Pressable>
+);
+
+type Props = { entry: EntryData; wide: boolean; certificateLabel: string };
+
+export const Entry = ({ entry, wide, certificateLabel }: Props) => (
+  <Card wide={wide} date={keepRangeSidesTogether(entry.date)}>
+    <View style={styles.header}>
+      <View style={styles.headerText}>
+        <Text style={styles.title}>{entry.title}</Text>
+        {entry.subtitle && <Text style={styles.subtitle}>{entry.subtitle}</Text>}
+      </View>
+      {entry.logo && (
+        <View style={styles.logoBox}>
+          <Image source={entry.logo} style={common.fill} resizeMode="contain" />
+        </View>
+      )}
+    </View>
+    {(entry.picture || entry.video) && (
+      <View style={styles.mediaBox}>
+        {entry.picture && <Image source={entry.picture} style={common.fill} resizeMode="contain" />}
+        {entry.video && <Video source={entry.video} />}
+      </View>
+    )}
+    {entry.certificate && Platform.OS === 'web' && <CertificateLink certificate={entry.certificate} label={certificateLabel} />}
+    {entry.description && <Text style={common.text}>{entry.description}</Text>}
+    {entry.bullets?.map((bullet) => (
+      <Bullet key={bullet}>{bullet}</Bullet>
+    ))}
+  </Card>
+);
+
+const styles = StyleSheet.create({
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: space.xl },
+  headerText: { flex: 1, gap: space.hair },
+  title: { color: colors.title, fontFamily: font.displayBold, fontSize: fontSize.subheading, lineHeight: lineHeight.body },
+  subtitle: { color: colors.text, fontFamily: font.bodyItalic, fontSize: fontSize.body, lineHeight: lineHeight.compact },
+  logoBox: {
+    width: LOGO_WIDTH,
+    height: LOGO_HEIGHT,
+    padding: space.sm,
+    borderRadius: radius.medium,
+    overflow: 'hidden',
+    backgroundColor: colors.logoTile,
+    borderWidth: borderWidth.thick,
+    borderColor: colors.accent,
+  },
+  mediaBox: {
+    width: '100%',
+    maxWidth: MEDIA_MAX_WIDTH,
+    aspectRatio: MEDIA_ASPECT_RATIO,
+    borderRadius: radius.xlarge,
+    overflow: 'hidden',
+    backgroundColor: colors.mediaBackdrop,
+    borderWidth: borderWidth.thick,
+    borderColor: colors.accent,
+  },
+  certificateLink: { alignSelf: 'flex-start', cursor: 'pointer' },
+  certificateLabel: { color: colors.link, fontFamily: font.body, fontSize: fontSize.label },
+  bulletRow: { flexDirection: 'row', gap: space.lg },
+  bulletText: { flex: 1 },
+  bulletMarker: { color: colors.accent, marginTop: space.hair, maxWidth: undefined },
+});
