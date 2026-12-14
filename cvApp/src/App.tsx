@@ -9,10 +9,12 @@ import { FLOATING_BUTTON_HEIGHT, FLOATING_BUTTON_MARGIN, FloatingButton } from '
 import { Hero } from './components/Hero';
 import { Nav } from './components/Nav';
 import { Section } from './components/Section';
+import { Settings } from './components/Settings';
 import { getCv } from './data/cv';
 import { useLang } from './hooks/useLang';
 import { SCROLL_EVENT_THROTTLE_MS, useScrollSpy } from './hooks/useScrollSpy';
-import { borderWidth, colors, common, layout, radius, shadow, space } from './theme';
+import { ThemeProvider, useTheme, useThemedStyles } from './ThemeProvider';
+import { borderWidth, common, layout, radius, shadow, space, type Palette } from './theme';
 
 const SIDEBAR_PADDING_TOP = 56;
 const SIDEBAR_GAP = 48;
@@ -20,7 +22,9 @@ const SIDEBAR_GAP = 48;
 const LAST_SECTION_VISIBLE_HEIGHT = 200;
 const MENU_GAP_ABOVE_BUTTON = space.xl;
 
-export default function App() {
+const CvScreen = () => {
+  const styles = useThemedStyles(createStyles);
+  const { colors } = useTheme();
   const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, Inter_700Bold });
   const { width, height } = useWindowDimensions();
   const wide = width >= layout.wideBreakpoint;
@@ -31,7 +35,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   if (!fontsLoaded) return null;
 
-  const hero = <Hero tagline={tagline} lang={lang} onToggleLang={toggleLang} sidebar={sidebar} />;
+  const settings = <Settings lang={lang} onToggleLang={toggleLang} themeLabels={ui.themes} />;
   const nav = (
     <Nav
       titles={sections.map((section) => section.title)}
@@ -44,64 +48,81 @@ export default function App() {
   );
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={[styles.screen, sidebar && styles.screenRow]}>
-        <StatusBar style="light" />
-        {sidebar && (
-          <View style={styles.sidebar}>
-            {hero}
+    <SafeAreaView style={[styles.screen, sidebar && styles.screenRow]}>
+      <StatusBar style={colors.statusBar} />
+      {sidebar && (
+        <View style={styles.sidebar}>
+          <View style={styles.sidebarTop}>
+            <Hero tagline={tagline} sidebar />
             {nav}
           </View>
-        )}
-        <ScrollView
-          ref={scroll.scrollRef}
-          style={common.fill}
-          contentContainerStyle={[styles.content, { paddingBottom: height - LAST_SECTION_VISIBLE_HEIGHT }]}
-          scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
-          onScroll={scroll.onScroll}
-        >
-          {!sidebar && hero}
-          {sections.map((section, index) => (
-            <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
-              <Section section={section} wide={wide} certificateLabel={ui.certificate} />
-            </FadeIn>
-          ))}
-        </ScrollView>
+          {settings}
+        </View>
+      )}
+      <ScrollView
+        ref={scroll.scrollRef}
+        style={common.fill}
+        contentContainerStyle={[styles.content, { paddingBottom: height - LAST_SECTION_VISIBLE_HEIGHT }]}
+        scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
+        onScroll={scroll.onScroll}
+      >
         {!sidebar && (
-          <>
-            {menuOpen && <View style={styles.menu}>{nav}</View>}
-            <FloatingButton side="left" label={menuOpen ? '✕' : '☰'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
-          </>
+          <Hero tagline={tagline} sidebar={false}>
+            {settings}
+          </Hero>
         )}
-        {scroll.showBackToTop && (
-          <FloatingButton side="right" label={wide ? ui.topShort : '↑'} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
-        )}
-      </SafeAreaView>
-    </SafeAreaProvider>
+        {sections.map((section, index) => (
+          <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
+            <Section section={section} wide={wide} certificateLabel={ui.certificate} />
+          </FadeIn>
+        ))}
+      </ScrollView>
+      {!sidebar && (
+        <>
+          {menuOpen && <View style={styles.menu}>{nav}</View>}
+          <FloatingButton side="left" label={menuOpen ? '✕' : '☰'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
+        </>
+      )}
+      {scroll.showBackToTop && (
+        <FloatingButton side="right" label={wide ? ui.topShort : '↑'} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
+      )}
+    </SafeAreaView>
+  );
+};
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <SafeAreaProvider>
+        <CvScreen />
+      </SafeAreaProvider>
+    </ThemeProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  screenRow: { flexDirection: 'row' },
-  content: { padding: space.huge, maxWidth: layout.contentMaxWidth, width: '100%', alignSelf: 'center' },
-  sidebar: {
-    width: layout.sidebarWidth,
-    padding: space.jumbo,
-    paddingTop: SIDEBAR_PADDING_TOP,
-    gap: SIDEBAR_GAP,
-    borderRightWidth: borderWidth.thin,
-    borderRightColor: colors.rule,
-  },
-  menu: {
-    position: 'absolute',
-    left: FLOATING_BUTTON_MARGIN,
-    bottom: FLOATING_BUTTON_MARGIN + FLOATING_BUTTON_HEIGHT + MENU_GAP_ABOVE_BUTTON,
-    padding: space.xxl,
-    borderRadius: radius.large,
-    borderWidth: borderWidth.thin,
-    borderColor: colors.rule,
-    backgroundColor: colors.surface,
-    boxShadow: shadow.popover,
-  },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    screenRow: { flexDirection: 'row' },
+    content: { padding: space.huge, maxWidth: layout.contentMaxWidth, width: '100%', alignSelf: 'center' },
+    sidebar: {
+      width: layout.sidebarWidth,
+      padding: space.jumbo,
+      paddingTop: SIDEBAR_PADDING_TOP,
+      justifyContent: 'space-between',
+      borderRightWidth: borderWidth.thin,
+      borderRightColor: colors.rule,
+    },
+    sidebarTop: { gap: SIDEBAR_GAP },
+    menu: {
+      position: 'absolute',
+      left: FLOATING_BUTTON_MARGIN,
+      bottom: FLOATING_BUTTON_MARGIN + FLOATING_BUTTON_HEIGHT + MENU_GAP_ABOVE_BUTTON,
+      padding: space.xxl,
+      borderRadius: radius.large,
+      borderWidth: borderWidth.thin,
+      borderColor: colors.rule,
+      backgroundColor: colors.surface,
+      boxShadow: shadow.popover,
+    },
+  });

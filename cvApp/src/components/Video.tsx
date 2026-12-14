@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { VideoView, useVideoPlayer } from 'expo-video';
-import { colors, common, fontSize } from '../theme';
+import { useThemedStyles } from '../ThemeProvider';
+import { common, fontSize, type Palette } from '../theme';
 
 const Player = ({ source }: { source: number }) => {
   const player = useVideoPlayer(source);
@@ -10,6 +11,7 @@ const Player = ({ source }: { source: number }) => {
 
 // The player (and its download) is only created after a tap, so the page loads no video up front.
 export const Video = ({ source }: { source: number }) => {
+  const styles = useThemedStyles(createStyles);
   const [hasStarted, setHasStarted] = useState(false);
   if (hasStarted) return <Player source={source} />;
   return (
@@ -24,7 +26,8 @@ export const Video = ({ source }: { source: number }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  poster: { alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
-  playGlyph: { color: colors.link, fontSize: fontSize.glyph },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    poster: { alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
+    playGlyph: { color: colors.link, fontSize: fontSize.glyph },
+  });

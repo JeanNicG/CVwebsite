@@ -1,18 +1,72 @@
 import { StyleSheet } from 'react-native';
 
-export const colors = {
-  background: '#1b1b1b',
-  surface: '#222222',
-  text: '#e0e0e0',
-  title: '#fafafa',
-  muted: '#a0a0a0',
-  accent: '#338bd5',
-  link: '#90caf9',
-  rule: '#2c2c2c',
-  logoTile: '#f5f5f5',
-  mediaBackdrop: '#000000',
-  navDash: '#444444',
+export type ThemeName = 'dark' | 'light' | 'everforest';
+
+export type Palette = {
+  background: string;
+  surface: string;
+  text: string;
+  title: string;
+  muted: string;
+  accent: string;
+  link: string;
+  rule: string;
+  hover: string;
+  logoTile: string;
+  mediaBackdrop: string;
+  navDash: string;
+  statusBar: 'light' | 'dark';
 };
+
+export const palettes: Record<ThemeName, Palette> = {
+  dark: {
+    background: '#1b1b1b',
+    surface: '#222222',
+    text: '#e0e0e0',
+    title: '#fafafa',
+    muted: '#a0a0a0',
+    accent: '#338bd5',
+    link: '#90caf9',
+    rule: '#2c2c2c',
+    hover: '#333333',
+    logoTile: '#f5f5f5',
+    mediaBackdrop: '#000000',
+    navDash: '#444444',
+    statusBar: 'light',
+  },
+  light: {
+    background: '#fafafa',
+    surface: '#ffffff',
+    text: '#3a3a3a',
+    title: '#111111',
+    muted: '#6b6b6b',
+    accent: '#1c6fb8',
+    link: '#1565c0',
+    rule: '#e0e0e0',
+    hover: '#ececec',
+    logoTile: '#f5f5f5',
+    mediaBackdrop: '#000000',
+    navDash: '#c4c4c4',
+    statusBar: 'dark',
+  },
+  everforest: {
+    background: '#2d353b',
+    surface: '#343f44',
+    text: '#d3c6aa',
+    title: '#d3c6aa',
+    muted: '#9da9a0',
+    accent: '#a7c080',
+    link: '#83c092',
+    rule: '#3d484d',
+    hover: '#475258',
+    logoTile: '#f3ead3',
+    mediaBackdrop: '#232a2e',
+    navDash: '#475258',
+    statusBar: 'light',
+  },
+};
+
+export const DEFAULT_THEME: ThemeName = 'everforest';
 
 export const font = {
   display: 'Inter_700Bold',
@@ -88,12 +142,14 @@ const PRESSED_OPACITY = 0.6;
 export const common = StyleSheet.create({
   fill: { width: '100%', height: '100%' },
   pressed: { opacity: PRESSED_OPACITY },
-  text: {
+  fullWidth: { maxWidth: '100%' }, // instead of the reading column
+});
+
+export const bodyText = (colors: Palette) =>
+  ({
     color: colors.text,
     fontFamily: font.body,
     fontSize: fontSize.body,
     lineHeight: lineHeight.body,
     maxWidth: layout.textMaxWidth,
-  },
-  fullWidth: { maxWidth: '100%' }, // instead of the reading column
-});
+  }) as const;

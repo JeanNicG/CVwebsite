@@ -4,7 +4,8 @@
     "certificate": "Voir le certificat ↗",
     "menu": "Menu des sections",
     "top": "Retour en haut",
-    "topShort": "↑ haut"
+    "topShort": "↑ haut",
+    "themes": {"dark": "Sombre", "light": "Clair", "everforest": "Everforest"}
   },
   "sections": [
     {

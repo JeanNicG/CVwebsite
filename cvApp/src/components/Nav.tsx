@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, font, fontSize, space } from '../theme';
+import { useThemedStyles } from '../ThemeProvider';
+import { font, fontSize, space, type Palette } from '../theme';
 
 const DASH_HEIGHT = 2;
 const DASH_WIDTH = { idle: 14, hovered: 20, active: 28 };
@@ -7,30 +8,34 @@ const ITEM_MIN_HEIGHT = 36;
 
 type Props = { titles: string[]; activeIndex: number; onSelect: (index: number) => void };
 
-export const Nav = ({ titles, activeIndex, onSelect }: Props) => (
-  <View style={styles.nav}>
-    {titles.map((title, index) => {
-      const isActive = index === activeIndex;
-      return (
-        <Pressable key={title} style={styles.item} onPress={() => onSelect(index)} accessibilityRole="link">
-          {({ hovered }: { hovered?: boolean } & { pressed: boolean }) => (
-            <>
-              <View style={[styles.dash, isActive && styles.dashActive, hovered && !isActive && styles.dashHovered]} />
-              <Text style={[styles.label, (isActive || hovered) && styles.labelHighlighted]}>{title}</Text>
-            </>
-          )}
-        </Pressable>
-      );
-    })}
-  </View>
-);
+export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
+  const styles = useThemedStyles(createStyles);
+  return (
+    <View style={styles.nav}>
+      {titles.map((title, index) => {
+        const isActive = index === activeIndex;
+        return (
+          <Pressable key={title} style={styles.item} onPress={() => onSelect(index)} accessibilityRole="link">
+            {({ hovered }: { hovered?: boolean } & { pressed: boolean }) => (
+              <>
+                <View style={[styles.dash, isActive && styles.dashActive, hovered && !isActive && styles.dashHovered]} />
+                <Text style={[styles.label, (isActive || hovered) && styles.labelHighlighted]}>{title}</Text>
+              </>
+            )}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+};
 
-const styles = StyleSheet.create({
-  nav: { gap: space.xs },
-  item: { flexDirection: 'row', alignItems: 'center', gap: space.xl, minHeight: ITEM_MIN_HEIGHT, cursor: 'pointer' },
-  label: { color: colors.muted, fontFamily: font.body, fontSize: fontSize.label },
-  labelHighlighted: { color: colors.title, fontFamily: font.bodyBold },
-  dash: { width: DASH_WIDTH.idle, height: DASH_HEIGHT, borderRadius: DASH_HEIGHT / 2, backgroundColor: colors.navDash },
-  dashHovered: { width: DASH_WIDTH.hovered, backgroundColor: colors.muted },
-  dashActive: { width: DASH_WIDTH.active, backgroundColor: colors.accent },
-});
+const createStyles = (colors: Palette) =>
+  StyleSheet.create({
+    nav: { gap: space.xs },
+    item: { flexDirection: 'row', alignItems: 'center', gap: space.xl, minHeight: ITEM_MIN_HEIGHT, cursor: 'pointer' },
+    label: { color: colors.muted, fontFamily: font.body, fontSize: fontSize.label },
+    labelHighlighted: { color: colors.title, fontFamily: font.bodyBold },
+    dash: { width: DASH_WIDTH.idle, height: DASH_HEIGHT, borderRadius: DASH_HEIGHT / 2, backgroundColor: colors.navDash },
+    dashHovered: { width: DASH_WIDTH.hovered, backgroundColor: colors.muted },
+    dashActive: { width: DASH_WIDTH.active, backgroundColor: colors.accent },
+  });
