@@ -2,15 +2,15 @@ import type { Media } from './types';
 
 // Loaded with require() so Metro bundles them.
 const img = {
-  uds: require('../../assets/images/udsLogo.png'),
+  uds: require('../../assets/images/uds_logo.png'),
   montmorency: require('../../assets/images/CollegeMontmorencyLogo.png'),
   udemy: require('../../assets/images/udemyLogo.png'),
   udemyCertificate: require('../../assets/images/udemyCertificate.jpg'),
-  cgi: require('../../assets/images/cgi.png'),
+  cgi: require('../../assets/images/cgi_logo.png'),
   djob: require('../../assets/images/djob_logo.png'),
   novaBus: require('../../assets/images/NovaBuslogo.png'),
-  woltersKluwer: require('../../assets/images/woltersKluwerLogo.png'),
-  aquawave: require('../../assets/images/aquawave.png'),
+  woltersKluwer: require('../../assets/images/wolters_kluwer_logo.png'),
+  aquawave: require('../../assets/images/aquawave_logo.png'),
   meteo: require('../../assets/images/meteoLog.png'),
 };
 
