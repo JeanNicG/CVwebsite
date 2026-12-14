@@ -3,7 +3,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { common, focusRing, type Palette, pressTransition } from '../theme';
+import { common, focusRing, type Palette, pressStyle, type PressState } from '../theme';
 
 const PLAY_ICON_SIZE = 40;
 
@@ -13,17 +13,17 @@ const Player = ({ source }: { source: number }) => {
 };
 
 // The player (and its download) is only created after a tap, so the page loads no video up front.
-export const Video = ({ source }: { source: number }) => {
+export const Video = ({ source, label }: { source: number; label: string }) => {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
   const [hasStarted, setHasStarted] = useState(false);
   if (hasStarted) return <Player source={source} />;
   return (
     <Pressable
-      style={({ pressed, focused }: any) => [common.fill, styles.poster, pressTransition, pressed && common.pressed, focused && styles.focused]}
+      style={(state: PressState) => pressStyle(state, styles.focused, common.fill, styles.poster)}
       onPress={() => setHasStarted(true)}
       accessibilityRole="button"
-      accessibilityLabel="Lire la vidéo"
+      accessibilityLabel={label}
     >
       <FontAwesome name="play" size={PLAY_ICON_SIZE} color={colors.link} style={styles.playIcon} />
     </Pressable>

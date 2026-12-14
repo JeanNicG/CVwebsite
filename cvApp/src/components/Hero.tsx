@@ -4,7 +4,7 @@ import { email, linkedin, name } from '../data/profile';
 import type { ReactNode } from 'react';
 import { SignalTrace } from './SignalTrace';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, lineHeight, radius, space, textWrap, type Palette, pressTransition } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, layout, lineHeight, radius, space, textWrap, type Palette, pressStyle, type PressState } from '../theme';
 
 const ICON_SIZE = 18;
 const NAME_LETTER_SPACING = -1;
@@ -30,13 +30,7 @@ export const Hero = ({ tagline, sidebar, children }: Props) => {
         {contactLinks.map(({ icon, label, url }) => (
           <Pressable
             key={icon}
-            style={({ pressed, hovered, focused }: any) => [
-              styles.linkButton,
-              pressTransition,
-              hovered && styles.linkButtonHovered,
-              pressed && common.pressed,
-              focused && styles.focused,
-            ]}
+            style={(state: PressState) => pressStyle(state, styles.focused, styles.linkButton, state.hovered && styles.linkButtonHovered)}
             onPress={() => Linking.openURL(url)}
             accessibilityRole="link"
           >

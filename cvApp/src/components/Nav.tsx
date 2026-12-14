@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useThemedStyles } from '../ThemeProvider';
-import { focusRing, font, fontSize, layout, space, type Palette } from '../theme';
+import { focusRing, font, fontSize, layout, space, type Palette, type PressState } from '../theme';
 
 const DASH_HEIGHT = 2;
 const DASH_WIDTH = { idle: 14, hovered: 20, active: 28 };
@@ -16,7 +16,7 @@ export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
         const isActive = index === activeIndex;
         return (
           <Pressable key={title} style={styles.pressable} onPress={() => onSelect(index)} accessibilityRole="link">
-            {({ hovered, focused }: any) => (
+            {({ hovered, focused }: PressState) => (
               <View style={[styles.item, focused && styles.focused]}>
                 <View style={[styles.dash, isActive && styles.dashActive, hovered && !isActive && styles.dashHovered]} />
                 <Text style={[styles.label, (isActive || hovered) && styles.labelHighlighted]}>{title}</Text>

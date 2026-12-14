@@ -1,7 +1,7 @@
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EntryData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { bodyText, common, focusRing, font, fontSize, lineHeight, radius, space, textWrap, type Palette, pressTransition } from '../theme';
+import { bodyText, common, focusRing, font, fontSize, lineHeight, radius, space, textWrap, type Palette, pressStyle, type PressState } from '../theme';
 import { Card } from './Card';
 import { Video } from './Video';
 
@@ -35,16 +35,16 @@ const CertificateLink = ({ certificate, label }: { certificate: NonNullable<Entr
     <Pressable
       onPress={() => Linking.openURL(Image.resolveAssetSource(certificate)?.uri ?? '')}
       accessibilityRole="link"
-      style={({ pressed, focused }: any) => [styles.certificateLink, pressTransition, pressed && common.pressed, focused && styles.focused]}
+      style={(state: PressState) => pressStyle(state, styles.focused, styles.certificateLink)}
     >
       <Text style={styles.certificateLabel}>{label}</Text>
     </Pressable>
   );
 };
 
-type Props = { entry: EntryData; wide: boolean; certificateLabel: string };
+type Props = { entry: EntryData; wide: boolean; certificateLabel: string; playVideoLabel: string };
 
-export const Entry = ({ entry, wide, certificateLabel }: Props) => {
+export const Entry = ({ entry, wide, certificateLabel, playVideoLabel }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
     <Card wide={wide} date={keepRangeSidesTogether(entry.date)}>
@@ -62,7 +62,7 @@ export const Entry = ({ entry, wide, certificateLabel }: Props) => {
       {(entry.picture || entry.video) && (
         <View style={styles.mediaBox}>
           {entry.picture && <Image source={entry.picture} style={common.fill} resizeMode="contain" />}
-          {entry.video && <Video source={entry.video} />}
+          {entry.video && <Video source={entry.video} label={playVideoLabel} />}
         </View>
       )}
       {entry.certificate && Platform.OS === 'web' && <CertificateLink certificate={entry.certificate} label={certificateLabel} />}

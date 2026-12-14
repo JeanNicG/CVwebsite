@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, radius, shadow, space, type Palette, pressTransition } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, layout, radius, shadow, space, type Palette, pressStyle, type PressState } from '../theme';
 
 export const FLOATING_BUTTON_MARGIN = space.xxxl;
 export const FLOATING_BUTTON_HEIGHT = layout.minTouchTarget;
@@ -21,14 +21,7 @@ export const FloatingButton = ({ side, icon, label, accessibilityLabel, onPress 
   const { colors } = useTheme();
   return (
     <Pressable
-      style={({ pressed, focused }: any) => [
-        styles.button,
-        pressTransition,
-        { [side]: FLOATING_BUTTON_MARGIN },
-        pressed && common.pressed,
-        !label && styles.iconOnly,
-        focused && styles.focused,
-      ]}
+      style={(state: PressState) => pressStyle(state, styles.focused, styles.button, { [side]: FLOATING_BUTTON_MARGIN }, !label && styles.iconOnly)}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}

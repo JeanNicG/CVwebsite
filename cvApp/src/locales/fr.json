@@ -1,6 +1,7 @@
 {
   "tagline": "Génie informatique · Université de Sherbrooke",
   "ui": {
+    "playVideo": "Lire la vidéo",
     "certificate": "Voir le certificat ↗",
     "menu": "Menu des sections",
     "top": "Retour en haut",

@@ -1,6 +1,7 @@
 {
   "tagline": "Computer Engineering · Université de Sherbrooke",
   "ui": {
+    "playVideo": "Play video",
     "certificate": "View certificate ↗",
     "menu": "Section menu",
     "top": "Back to top",

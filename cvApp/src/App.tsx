@@ -32,7 +32,7 @@ const MENU_GAP_ABOVE_BUTTON = space.xl;
 const CvScreen = () => {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_400Regular_Italic,
     Inter_600SemiBold,
@@ -46,7 +46,7 @@ const CvScreen = () => {
   const { tagline, sections, ui } = useMemo(() => getCv(lang), [lang]);
   const scroll = useScrollSpy(sections.length);
   const [menuOpen, setMenuOpen] = useState(false);
-  if (!fontsLoaded) return null;
+  if (!fontsLoaded && !fontError) return null; // on a font error, fall back to system fonts
 
   const settings = <Settings lang={lang} onToggleLang={toggleLang} themeLabels={ui.themes} />;
   const nav = (
@@ -86,7 +86,7 @@ const CvScreen = () => {
         )}
         {sections.map((section, index) => (
           <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
-            <Section section={section} wide={wide} certificateLabel={ui.certificate} />
+            <Section section={section} wide={wide} certificateLabel={ui.certificate} playVideoLabel={ui.playVideo} />
           </FadeIn>
         ))}
       </ScrollView>

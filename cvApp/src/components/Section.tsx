@@ -11,9 +11,9 @@ const TITLE_BAR_HEIGHT = 3;
 const TITLE_BAR_RADIUS = 2;
 const TITLE_LETTER_SPACING = -0.5;
 
-type Props = { section: SectionData; wide: boolean; certificateLabel: string };
+type Props = { section: SectionData; wide: boolean; certificateLabel: string; playVideoLabel: string };
 
-export const Section = ({ section, wide, certificateLabel }: Props) => {
+export const Section = ({ section, wide, certificateLabel, playVideoLabel }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.section}>
@@ -21,7 +21,7 @@ export const Section = ({ section, wide, certificateLabel }: Props) => {
       <View style={styles.titleBar} />
       {section.intro && <Text style={styles.intro}>{section.intro}</Text>}
       {section.entries?.map((entry) => (
-        <Entry key={`${entry.title}-${entry.subtitle}`} entry={entry} wide={wide} certificateLabel={certificateLabel} />
+        <Entry key={`${entry.title}-${entry.subtitle}`} entry={entry} wide={wide} certificateLabel={certificateLabel} playVideoLabel={playVideoLabel} />
       ))}
       {section.text?.map(([label, value]) => (
         <Card key={label} wide={wide} date={label}>
