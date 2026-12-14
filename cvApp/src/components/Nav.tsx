@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useThemedStyles } from '../ThemeProvider';
-import { focusRing, font, fontSize, space, type Palette } from '../theme';
+import { focusRing, font, fontSize, layout, space, type Palette } from '../theme';
 
 const DASH_HEIGHT = 2;
 const DASH_WIDTH = { idle: 14, hovered: 20, active: 28 };
-const ITEM_MIN_HEIGHT = 36;
+const ITEM_MIN_HEIGHT = layout.minTouchTarget;
 
 type Props = { titles: string[]; activeIndex: number; onSelect: (index: number) => void };
 
@@ -31,7 +31,7 @@ export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
-    nav: { gap: space.xs },
+    nav: {},
     pressable: { cursor: 'pointer' },
     focused: focusRing(colors),
     item: { flexDirection: 'row', alignItems: 'center', gap: space.xl, minHeight: ITEM_MIN_HEIGHT },

@@ -1,9 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, palettes, space, type Palette, type ThemeName } from '../theme';
+import { borderWidth, common, focusRing, layout, palettes, space, type Palette, type ThemeName, pressTransition } from '../theme';
 
 const SWATCH_SIZE = 28;
 const SWATCH_DOT_SIZE = 12;
+const HIT_SLOP = (layout.minTouchTarget - SWATCH_SIZE) / 2;
 
 const themeNames = Object.keys(palettes) as ThemeName[];
 
@@ -18,10 +19,12 @@ export const ThemePicker = ({ labels }: { labels: Record<ThemeName, string> }) =
           key={name}
           onPress={() => setThemeName(name)}
           accessibilityRole="button"
+          hitSlop={HIT_SLOP}
           accessibilityLabel={labels[name]}
           accessibilityState={{ selected: name === themeName }}
           style={({ pressed, focused }: any) => [
             styles.swatch,
+            pressTransition,
             { backgroundColor: palettes[name].background },
             name === themeName && styles.swatchSelected,
             pressed && common.pressed,
@@ -37,7 +40,7 @@ export const ThemePicker = ({ labels }: { labels: Record<ThemeName, string> }) =
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
-    row: { flexDirection: 'row', alignItems: 'center', gap: space.lg },
+    row: { flexDirection: 'row', alignItems: 'center', gap: HIT_SLOP * 2 }, // hit areas touch, never overlap
     swatch: {
       width: SWATCH_SIZE,
       height: SWATCH_SIZE,

@@ -1,7 +1,7 @@
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EntryData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { bodyText, borderWidth, common, focusRing, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
+import { bodyText, common, focusRing, font, fontSize, lineHeight, radius, space, textWrap, type Palette, pressTransition } from '../theme';
 import { Card } from './Card';
 import { Video } from './Video';
 
@@ -35,7 +35,7 @@ const CertificateLink = ({ certificate, label }: { certificate: NonNullable<Entr
     <Pressable
       onPress={() => Linking.openURL(Image.resolveAssetSource(certificate)?.uri ?? '')}
       accessibilityRole="link"
-      style={({ pressed, focused }: any) => [styles.certificateLink, pressed && common.pressed, focused && styles.focused]}
+      style={({ pressed, focused }: any) => [styles.certificateLink, pressTransition, pressed && common.pressed, focused && styles.focused]}
     >
       <Text style={styles.certificateLabel}>{label}</Text>
     </Pressable>
@@ -79,7 +79,7 @@ const createStyles = (colors: Palette) =>
     text: bodyText(colors),
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: space.xl },
     headerText: { flex: 1, gap: space.hair },
-    title: { color: colors.title, fontFamily: font.displayBold, fontSize: fontSize.subheading, lineHeight: lineHeight.body },
+    title: { color: colors.title, fontFamily: font.displayBold, fontSize: fontSize.subheading, lineHeight: lineHeight.body, ...textWrap('balance') },
     subtitle: { color: colors.text, fontFamily: font.bodyItalic, fontSize: fontSize.body, lineHeight: lineHeight.compact },
     logoBox: {
       width: LOGO_WIDTH,
@@ -88,8 +88,8 @@ const createStyles = (colors: Palette) =>
       borderRadius: radius.medium,
       overflow: 'hidden',
       backgroundColor: colors.logoTile,
-      borderWidth: borderWidth.thin,
-      borderColor: colors.rule,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.imageOutline,
     },
     mediaBox: {
       width: '100%',
@@ -98,8 +98,8 @@ const createStyles = (colors: Palette) =>
       borderRadius: radius.medium,
       overflow: 'hidden',
       backgroundColor: colors.mediaBackdrop,
-      borderWidth: borderWidth.thin,
-      borderColor: colors.rule,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.imageOutline,
     },
     focused: focusRing(colors),
     certificateLink: { alignSelf: 'flex-start', cursor: 'pointer' },

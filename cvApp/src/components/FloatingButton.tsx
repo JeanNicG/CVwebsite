@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, radius, shadow, space, type Palette } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, layout, radius, shadow, space, type Palette, pressTransition } from '../theme';
 
 export const FLOATING_BUTTON_MARGIN = space.xxxl;
 export const FLOATING_BUTTON_HEIGHT = layout.minTouchTarget;
@@ -23,8 +23,10 @@ export const FloatingButton = ({ side, icon, label, accessibilityLabel, onPress 
     <Pressable
       style={({ pressed, focused }: any) => [
         styles.button,
+        pressTransition,
         { [side]: FLOATING_BUTTON_MARGIN },
         pressed && common.pressed,
+        !label && styles.iconOnly,
         focused && styles.focused,
       ]}
       onPress={onPress}
@@ -43,7 +45,8 @@ const createStyles = (colors: Palette) =>
       position: 'absolute',
       bottom: FLOATING_BUTTON_MARGIN,
       minHeight: FLOATING_BUTTON_HEIGHT,
-      paddingHorizontal: PADDING_HORIZONTAL,
+      paddingLeft: PADDING_HORIZONTAL - 2, // icon side: text-side padding minus 2
+      paddingRight: PADDING_HORIZONTAL,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -55,6 +58,7 @@ const createStyles = (colors: Palette) =>
       boxShadow: shadow.floating(colors),
       cursor: 'pointer',
     },
+    iconOnly: { paddingHorizontal: PADDING_HORIZONTAL }, // nothing to offset against, so keep it centered
     focused: focusRing(colors),
     label: { color: colors.link, fontFamily: font.body, fontSize: fontSize.small },
   });

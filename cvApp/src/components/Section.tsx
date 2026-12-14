@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { SectionData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { bodyText, common, font, fontSize, layout, lineHeight, space, type Palette } from '../theme';
+import { bodyText, common, font, fontSize, layout, lineHeight, space, textWrap, type Palette } from '../theme';
 import { Card } from './Card';
 import { Entry } from './Entry';
 
@@ -43,6 +43,7 @@ const createStyles = (colors: Palette) =>
       fontSize: fontSize.heading,
       lineHeight: lineHeight.heading,
       letterSpacing: TITLE_LETTER_SPACING,
+      ...textWrap('balance'),
     },
     titleBar: {
       width: TITLE_BAR_WIDTH,

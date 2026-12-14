@@ -4,7 +4,7 @@ import { email, linkedin, name } from '../data/profile';
 import type { ReactNode } from 'react';
 import { SignalTrace } from './SignalTrace';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, layout, lineHeight, radius, space, textWrap, type Palette, pressTransition } from '../theme';
 
 const ICON_SIZE = 18;
 const NAME_LETTER_SPACING = -1;
@@ -32,6 +32,7 @@ export const Hero = ({ tagline, sidebar, children }: Props) => {
             key={icon}
             style={({ pressed, hovered, focused }: any) => [
               styles.linkButton,
+              pressTransition,
               hovered && styles.linkButtonHovered,
               pressed && common.pressed,
               focused && styles.focused,
@@ -67,12 +68,15 @@ const createStyles = (colors: Palette) =>
       fontSize: fontSize.subheading,
       lineHeight: lineHeight.lead,
       marginBottom: space.xl,
+      ...textWrap('balance'),
     },
     links: { alignSelf: 'flex-start', gap: space.md }, // buttons stretch to the widest one
     linksRow: { flexDirection: 'row', flexWrap: 'wrap' },
     linkButton: {
+      minHeight: layout.minTouchTarget,
       paddingVertical: space.lg,
-      paddingHorizontal: space.xxl,
+      paddingLeft: space.xxl - 2, // icon side: text-side padding minus 2
+      paddingRight: space.xxl,
       flexDirection: 'row',
       alignItems: 'center',
       gap: space.lg,

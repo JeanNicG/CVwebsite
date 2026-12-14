@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -16,6 +16,12 @@ import { useLang } from './hooks/useLang';
 import { SCROLL_EVENT_THROTTLE_MS, useScrollSpy } from './hooks/useScrollSpy';
 import { ThemeProvider, useTheme, useThemedStyles } from './ThemeProvider';
 import { borderWidth, common, layout, radius, shadow, space, type Palette } from './theme';
+
+// Web on macOS renders text heavier than intended; set once on the root. Other platforms ignore it.
+if (Platform.OS === 'web') {
+  document.documentElement.style.setProperty('-webkit-font-smoothing', 'antialiased');
+  document.documentElement.style.setProperty('-moz-osx-font-smoothing', 'grayscale');
+}
 
 const SIDEBAR_PADDING_TOP = 56;
 const SIDEBAR_GAP = 48;
