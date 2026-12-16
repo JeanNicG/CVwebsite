@@ -74,10 +74,10 @@ export const DEFAULT_THEME: ThemeName = 'everforest';
 
 export const font = {
   display: 'BricolageGrotesque_700Bold',
-  displayBold: 'BricolageGrotesque_600SemiBold',
+  displaySemiBold: 'BricolageGrotesque_600SemiBold',
   body: 'Inter_400Regular',
   bodyItalic: 'Inter_400Regular_Italic',
-  bodyBold: 'Inter_600SemiBold',
+  bodySemiBold: 'Inter_600SemiBold',
 };
 
 export const fontSize = {
@@ -133,13 +133,14 @@ export const focusRing = (colors: Palette) =>
   ({ outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 }) as const;
 
 export const layout = {
-  wideBreakpoint: 640, // at/above this width the entry date moves to a left column
+  wideBreakpoint: 640, // at/above this width a card's label moves to a left column
   sidebarBreakpoint: 900, // at/above this width the nav becomes a fixed left sidebar
   sidebarWidth: 300,
   contentMaxWidth: 1040,
   textMaxWidth: 620,
-  dateColumnWidth: 150,
+  labelColumnWidth: 150,
   minTouchTarget: 44,
+  iconOpticalInset: 2, // trimmed from the icon side of a button: the glyph's own side space makes that edge look wider
 };
 
 const PRESSED_OPACITY = 0.6;
@@ -148,5 +149,4 @@ const PRESSED_SCALE = 0.96;
 export const common = StyleSheet.create({
   fill: { width: '100%', height: '100%' },
   pressed: { opacity: PRESSED_OPACITY, transform: [{ scale: PRESSED_SCALE }] },
-  fullWidth: { maxWidth: '100%' },
 });

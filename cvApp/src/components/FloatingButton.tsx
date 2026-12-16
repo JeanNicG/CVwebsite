@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, radius, shadow, space, type Palette } from '../theme';
+import { borderWidth, focusRing, font, fontSize, layout, radius, shadow, space, type Palette } from '../theme';
 import { pressStyle, type PressState } from '../styleHelpers';
 
 export const FLOATING_BUTTON_MARGIN = space.xxxl;
@@ -39,7 +39,7 @@ const createStyles = (colors: Palette) =>
       position: 'absolute',
       bottom: FLOATING_BUTTON_MARGIN,
       minHeight: FLOATING_BUTTON_HEIGHT,
-      paddingLeft: PADDING_HORIZONTAL - 2, // optical: the icon's own side space makes this edge look wider
+      paddingLeft: PADDING_HORIZONTAL - layout.iconOpticalInset,
       paddingRight: PADDING_HORIZONTAL,
       flexDirection: 'row',
       alignItems: 'center',

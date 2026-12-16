@@ -3,21 +3,21 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useThemedStyles } from '../ThemeProvider';
 import { borderWidth, font, fontSize, layout, lineHeight, radius, space, type Palette } from '../theme';
 
-const DATE_MAX_FONT_SCALE = 1.3;
+const LABEL_MAX_FONT_SCALE = 1.3;
 const PADDING = space.xxxl;
 
-// details: shown below the date and children, across the full card width.
-// date: shown in a left column on wide screens; leave it out for a full-width card.
-type Props = { wide: boolean; date?: string; children: ReactNode; details?: ReactNode };
+// label: a left column on wide screens; leave it out for a full-width card.
+// details: below the label and children, across the full card width.
+type Props = { wide: boolean; label?: string; children: ReactNode; details?: ReactNode };
 
-export const Card = ({ wide, date, children, details }: Props) => {
+export const Card = ({ wide, label, children, details }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.card}>
       <View style={[styles.top, wide && styles.topWide]}>
-        {date && (
-          <Text style={[styles.date, wide && styles.dateWide]} maxFontSizeMultiplier={DATE_MAX_FONT_SCALE}>
-            {date}
+        {label && (
+          <Text style={[styles.label, wide && styles.labelWide]} maxFontSizeMultiplier={LABEL_MAX_FONT_SCALE}>
+            {label}
           </Text>
         )}
         <View style={styles.body}>{children}</View>
@@ -40,14 +40,14 @@ const createStyles = (colors: Palette) =>
     },
     top: { gap: space.sm },
     topWide: { flexDirection: 'row', gap: space.xl },
-    date: {
+    label: {
       color: colors.muted,
-      fontFamily: font.displayBold,
+      fontFamily: font.displaySemiBold,
       fontSize: fontSize.small,
       lineHeight: lineHeight.caption,
       fontVariant: ['tabular-nums'],
     },
-    dateWide: { width: layout.dateColumnWidth },
+    labelWide: { width: layout.labelColumnWidth },
     body: { flex: 1, gap: space.md },
-    details: { gap: space.jumbo }, // gap between groups: ~4x the gap inside one
+    details: { gap: space.jumbo },
   });

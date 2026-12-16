@@ -1,7 +1,8 @@
+import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { SectionData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { common, font, fontSize, layout, lineHeight, space, type Palette } from '../theme';
+import { font, fontSize, layout, lineHeight, space, type Palette } from '../theme';
 import { bodyText, textWrap } from '../styleHelpers';
 import { Card } from './Card';
 import { Entry } from './Entry';
@@ -14,7 +15,8 @@ const TITLE_LETTER_SPACING = -0.5;
 
 type Props = { section: SectionData; wide: boolean };
 
-export const Section = ({ section, wide }: Props) => {
+// memo: the screen re-renders on every scroll-spy change, the sections' props don't.
+export const Section = memo(({ section, wide }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.section}>
@@ -25,14 +27,14 @@ export const Section = ({ section, wide }: Props) => {
         <Entry key={entry.id} entry={entry} wide={wide} />
       ))}
       {section.text?.map(([label, value]) => (
-        <Card key={label} wide={wide} date={label}>
-          <Text style={[styles.text, common.fullWidth]}>{value}</Text>
+        <Card key={label} wide={wide} label={label}>
+          <Text style={styles.text}>{value}</Text>
         </Card>
       ))}
-      {section.plain && <Text style={[styles.text, common.fullWidth]}>{section.plain}</Text>}
+      {section.plain && <Text style={styles.text}>{section.plain}</Text>}
     </View>
   );
-};
+});
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({

@@ -1,13 +1,13 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, radius, space, type Palette, type ThemeName } from '../theme';
+import { borderWidth, focusRing, font, fontSize, layout, radius, space, type Palette } from '../theme';
 import { pressStyle, type PressState } from '../styleHelpers';
 import { ThemePicker } from './ThemePicker';
 
-type Props = { lang: Lang; onToggleLang: () => void; themeLabels: Record<ThemeName, string> };
+type Props = { lang: Lang; onToggleLang: () => void };
 
-export const Settings = ({ lang, onToggleLang, themeLabels }: Props) => {
+export const Settings = ({ lang, onToggleLang }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.settings}>
@@ -19,7 +19,7 @@ export const Settings = ({ lang, onToggleLang, themeLabels }: Props) => {
       >
         <Text style={styles.langLabel}>{lang === 'fr' ? 'EN' : 'FR'}</Text>
       </Pressable>
-      <ThemePicker labels={themeLabels} />
+      <ThemePicker />
     </View>
   );
 };
@@ -40,5 +40,5 @@ const createStyles = (colors: Palette) =>
       borderColor: colors.rule,
       cursor: 'pointer',
     },
-    langLabel: { color: colors.title, fontFamily: font.bodyBold, fontSize: fontSize.small },
+    langLabel: { color: colors.title, fontFamily: font.bodySemiBold, fontSize: fontSize.small },
   });

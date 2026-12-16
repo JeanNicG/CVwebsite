@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, layout, palettes, space, type Palette, type ThemeName } from '../theme';
+import { borderWidth, focusRing, layout, palettes, type Palette, type ThemeName } from '../theme';
 import { pressStyle, type PressState } from '../styleHelpers';
+import { useLabels } from '../LabelsContext';
 
 const SWATCH_SIZE = 28;
 const SWATCH_DOT_SIZE = 12;
@@ -9,9 +10,10 @@ const HIT_SLOP = (layout.minTouchTarget - SWATCH_SIZE) / 2;
 
 const themeNames = Object.keys(palettes) as ThemeName[];
 
-export const ThemePicker = ({ labels }: { labels: Record<ThemeName, string> }) => {
+export const ThemePicker = () => {
   const styles = useThemedStyles(createStyles);
   const { themeName, setThemeName } = useTheme();
+  const labels = useLabels().themes;
   return (
     <View style={styles.row}>
       {themeNames.map((name) => (

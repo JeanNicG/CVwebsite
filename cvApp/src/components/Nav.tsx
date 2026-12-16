@@ -12,7 +12,7 @@ type Props = { titles: string[]; activeIndex: number; onSelect: (index: number) 
 export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
-    <View style={styles.nav}>
+    <View>
       {titles.map((title, index) => {
         const isActive = index === activeIndex;
         return (
@@ -32,12 +32,11 @@ export const Nav = ({ titles, activeIndex, onSelect }: Props) => {
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
-    nav: {},
     pressable: { cursor: 'pointer' },
     focused: focusRing(colors),
     item: { flexDirection: 'row', alignItems: 'center', gap: space.xl, minHeight: ITEM_MIN_HEIGHT },
     label: { color: colors.muted, fontFamily: font.body, fontSize: fontSize.label },
-    labelHighlighted: { color: colors.title, fontFamily: font.bodyBold },
+    labelHighlighted: { color: colors.title, fontFamily: font.bodySemiBold },
     dash: { width: DASH_WIDTH.idle, height: DASH_HEIGHT, borderRadius: DASH_HEIGHT / 2, backgroundColor: colors.navDash },
     dashHovered: { width: DASH_WIDTH.hovered, backgroundColor: colors.muted },
     dashActive: { width: DASH_WIDTH.active, backgroundColor: colors.accent },

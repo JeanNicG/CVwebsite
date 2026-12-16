@@ -4,7 +4,7 @@ import { email, linkedin, name } from '../data/profile';
 import type { ReactNode } from 'react';
 import { SignalTrace } from './SignalTrace';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, lineHeight, radius, space, type Palette } from '../theme';
+import { borderWidth, focusRing, font, fontSize, layout, lineHeight, radius, space, type Palette } from '../theme';
 import { textWrap, pressStyle, type PressState } from '../styleHelpers';
 
 const ICON_SIZE = 18;
@@ -70,7 +70,7 @@ const createStyles = (colors: Palette) =>
     linkButton: {
       minHeight: layout.minTouchTarget,
       paddingVertical: space.lg,
-      paddingLeft: space.xxl - 2, // optical: the icon's own side space makes this edge look wider
+      paddingLeft: space.xxl - layout.iconOpticalInset,
       paddingRight: space.xxl,
       flexDirection: 'row',
       alignItems: 'center',
@@ -82,5 +82,5 @@ const createStyles = (colors: Palette) =>
     },
     linkButtonHovered: { backgroundColor: colors.hover, borderColor: colors.accent },
     focused: focusRing(colors),
-    buttonLabel: { color: colors.title, fontFamily: font.bodyBold, fontSize: fontSize.small },
+    buttonLabel: { color: colors.title, fontFamily: font.bodySemiBold, fontSize: fontSize.small },
   });

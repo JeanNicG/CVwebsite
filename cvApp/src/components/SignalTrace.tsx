@@ -5,13 +5,18 @@ import { borderWidth, type Palette } from '../theme';
 const CELL_WIDTH = 10;
 const CELL_HEIGHT = 14;
 
-// 8N1 UART frame, idle high: start bit (0), 8 data bits LSB first, stop bit (1).
+const IDLE = 1;
+const START_BIT = 0;
+const STOP_BIT = 1;
+const DATA_BITS = 8;
+
+// 8N1 UART frame: data bits LSB first.
 const uartByte = (char: string) => {
-  const bits = Array.from({ length: 8 }, (_, i) => (char.charCodeAt(0) >> i) & 1);
-  return [0, ...bits, 1];
+  const dataBits = Array.from({ length: DATA_BITS }, (_, bitIndex) => (char.charCodeAt(0) >> bitIndex) & 1);
+  return [START_BIT, ...dataBits, STOP_BIT];
 };
 
-const BITS = [1, ...uartByte('J'), ...uartByte('N'), 1];
+const BITS = [IDLE, ...uartByte('J'), ...uartByte('N'), IDLE];
 
 // Decorative: the initials "JN" as they would appear on a serial line.
 export const SignalTrace = () => {

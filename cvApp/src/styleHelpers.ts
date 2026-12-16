@@ -1,5 +1,5 @@
 import type { PressableStateCallbackType, StyleProp, ViewStyle } from 'react-native';
-import { common, font, fontSize, layout, lineHeight, type Palette } from './theme';
+import { common, font, fontSize, lineHeight, type Palette } from './theme';
 
 const PRESS_TRANSITION_MS = 120;
 
@@ -24,6 +24,5 @@ export const bodyText = (colors: Palette) =>
     fontFamily: font.body,
     fontSize: fontSize.body,
     lineHeight: lineHeight.body,
-    maxWidth: layout.textMaxWidth,
     ...textWrap('pretty'),
   }) as const;

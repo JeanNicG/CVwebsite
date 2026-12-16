@@ -56,14 +56,14 @@ export const Entry = ({ entry, wide }: Props) => {
         (entry.bullets || entry.projects) && (
           <>
             {entry.bullets && (
-              <View style={styles.details}>
+              <View style={styles.group}>
                 {entry.bullets.map((bullet) => (
                   <Bullet key={bullet}>{bullet}</Bullet>
                 ))}
               </View>
             )}
             {entry.projects?.map((project) => (
-              <View key={project.title} style={styles.details}>
+              <View key={project.title} style={styles.group}>
                 <Text style={[styles.text, styles.projectTitle]}>{project.title}</Text>
                 {project.bullets.map((bullet) => (
                   <Bullet key={bullet}>{bullet}</Bullet>
@@ -102,10 +102,10 @@ export const Entry = ({ entry, wide }: Props) => {
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
-    text: { ...bodyText(colors), maxWidth: '100%' }, // full card width, not the reading column
+    text: bodyText(colors),
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: space.xl },
     headerText: { flex: 1, gap: space.hair },
-    title: { color: colors.title, fontFamily: font.displayBold, fontSize: fontSize.subheading, lineHeight: lineHeight.body, ...textWrap('balance') },
+    title: { color: colors.title, fontFamily: font.displaySemiBold, fontSize: fontSize.subheading, lineHeight: lineHeight.body, ...textWrap('balance') },
     subtitle: { color: colors.text, fontFamily: font.bodyItalic, fontSize: fontSize.body, lineHeight: lineHeight.compact },
     date: { color: colors.muted, fontFamily: font.body, fontVariant: ['tabular-nums'] },
     logoBox: {
@@ -131,9 +131,9 @@ const createStyles = (colors: Palette) =>
     focused: focusRing(colors),
     certificateLink: { alignSelf: 'flex-start', cursor: 'pointer' },
     certificateLabel: { color: colors.link, fontFamily: font.body, fontSize: fontSize.label },
-    details: { gap: space.md },
-    projectTitle: { color: colors.title, fontFamily: font.bodyBold },
+    group: { gap: space.md },
+    projectTitle: { color: colors.title, fontFamily: font.bodySemiBold },
     bulletRow: { flexDirection: 'row', gap: space.lg },
     bulletText: { flex: 1 },
-    bulletMarker: { color: colors.muted, marginTop: space.hair, maxWidth: undefined },
+    bulletMarker: { color: colors.muted, marginTop: space.hair },
   });

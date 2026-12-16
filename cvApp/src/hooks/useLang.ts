@@ -18,11 +18,13 @@ export const useLang = () => {
   const [lang, setLang] = useState<Lang>(detectInitialLang);
 
   useEffect(() => {
-    if (Platform.OS !== 'web') return;
-    document.documentElement.lang = lang; // screen readers and translate prompts
-    saveSetting(STORAGE_KEY, lang);
+    if (Platform.OS === 'web') document.documentElement.lang = lang; // screen readers and translate prompts
   }, [lang]);
 
-  const toggleLang = () => setLang((current) => (current === 'fr' ? 'en' : 'fr'));
+  const toggleLang = () => {
+    const nextLang = lang === 'fr' ? 'en' : 'fr';
+    setLang(nextLang);
+    saveSetting(STORAGE_KEY, nextLang);
+  };
   return { lang, toggleLang };
 };

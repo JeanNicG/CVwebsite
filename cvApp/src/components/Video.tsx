@@ -7,9 +7,11 @@ import { common, focusRing, type Palette } from '../theme';
 import { pressStyle, type PressState } from '../styleHelpers';
 
 const PLAY_ICON_SIZE = 40;
+const PLAY_ICON_OPTICAL_SHIFT = 4; // a triangle's visual center sits left of its geometric center
+const FOCUS_RING_INSET = 4; // drawn inside: the media box clips anything outside it
 
 const Player = ({ source }: { source: number }) => {
-  const player = useVideoPlayer(source);
+  const player = useVideoPlayer(source, (videoPlayer) => videoPlayer.play());
   return <VideoView player={player} style={common.fill} nativeControls />;
 };
 
@@ -34,6 +36,6 @@ export const Video = ({ source, label }: { source: number; label: string }) => {
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
     poster: { alignItems: 'center', justifyContent: 'center', cursor: 'pointer' },
-    playIcon: { marginLeft: 4 }, // a triangle's visual center sits left of its geometric center
-    focused: { ...focusRing(colors), outlineOffset: -4 },
+    playIcon: { marginLeft: PLAY_ICON_OPTICAL_SHIFT },
+    focused: { ...focusRing(colors), outlineOffset: -FOCUS_RING_INSET },
   });

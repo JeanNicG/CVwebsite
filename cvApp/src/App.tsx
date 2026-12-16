@@ -45,7 +45,7 @@ const CvScreen = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   if (!fontsLoaded && !fontError) return null; // on a font error, fall back to system fonts
 
-  const settings = <Settings lang={lang} onToggleLang={toggleLang} themeLabels={ui.themes} />;
+  const settings = <Settings lang={lang} onToggleLang={toggleLang} />;
   const nav = (
     <Nav
       titles={sections.map((section) => section.title)}
@@ -82,7 +82,7 @@ const CvScreen = () => {
             </Hero>
           )}
           {sections.map((section, index) => (
-            <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
+            <FadeIn key={index} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
               <Section section={section} wide={wide} />
             </FadeIn>
           ))}

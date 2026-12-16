@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Platform } from 'react-native';
 
 const FADE_DURATION_MS = 400;
 const STAGGER_DELAY_MS = 120;
-const SLIDE_DISTANCE = 8;
+const SLIDE_DISTANCE_PX = 8;
 
 type Props = { index: number; onLayout: (top: number) => void; children: ReactNode };
 
@@ -24,7 +24,7 @@ export const FadeIn = ({ index, onLayout, children }: Props) => {
     }).start();
   };
 
-  const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [SLIDE_DISTANCE, 0] });
+  const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [SLIDE_DISTANCE_PX, 0] });
 
   return (
     <Animated.View
