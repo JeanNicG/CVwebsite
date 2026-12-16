@@ -14,7 +14,7 @@
       "entries": [
         {
           "id": "uds",
-          "title": "Baccalauréat en génie informatique (programme coopératif)",
+          "title": "Baccalauréat en génie informatique (cheminement coopératif)",
           "subtitle": "Université de Sherbrooke",
           "date": "2023-2027"
         },
@@ -57,65 +57,86 @@
         ],
         [
           "Autres",
-          "AutoCAD, SolidWorks, Altium, Git, Docker, AWS, ADO, Power Apps, Méthodologie Agile "
+          "AutoCAD, SolidWorks, Altium, Git, Docker, AWS, ADO, Power Apps, Méthodologie Agile"
         ]
       ]
     },
     {
-      "title": "Expérience Professionnelle",
+      "title": "Expérience professionnelle",
       "entries": [
         {
           "id": "cgi",
           "title": "Développeur Full Stack",
           "subtitle": "CGI",
-          "description": "Développeur Full-Stack (Angular/Node.js) notamment pour la conception d'applications web et l'innovation des processus de contrôle qualité et de l'optimisation des performances.",
-          "bullets": [
-            "Conception et développement de fonctionnalités web de bout en bout en utilisant la stack MEAN.",
-            "Création, exécution et maintenance de suites de tests automatisés avec Playwright pour assurer la stabilité et la performance des livrables.",
-            "Architecture et intégration complète d'un nouveau système de QA agentique couplé à Playwright, optimisant la couverture de tests et l'automatisation des validations."
+          "projects": [
+            {
+              "title": "Conception et intégration d'un système de QA basé sur l'IA agentique",
+              "bullets": [
+                "Conception et intégration d'un système de tests automatisés avec des agents IA et Playwright (TypeScript), remplaçant le QA manuel.",
+                "Migration du référentiel de tests Xray vers Jira Cloud, avec adaptation des processus sans Xray.",
+                "Réduction de 50 à 75 % du temps de QA (1 à 2 h à 30 min), à couverture de tests équivalente.",
+                "Identification et correction de plusieurs dizaines de défauts, améliorant la qualité des livraisons."
+              ]
+            },
+            {
+              "title": "Assurance qualité pour la modernisation du centre de services de paie Nethris (Desjardins)",
+              "bullets": [
+                "Création, exécution et maintenance de tests automatisés avec Playwright (TypeScript) pour une plateforme de plus de 50 000 clients.",
+                "Validation des fonctionnalités et détection des anomalies lors de la modernisation des services de paie."
+              ]
+            },
+            {
+              "title": "Développement d'une application de gestion Agile",
+              "bullets": [
+                "Développement full-stack de fonctionnalités web avec MEAN (MongoDB, Express.js, Angular, Node.js).",
+                "Optimisation des performances, réduisant le temps de chargement de plus de 50 %.",
+                "Conception et livraison de nouvelles fonctionnalités selon les besoins du projet."
+              ]
+            }
           ],
-          "date": "01/2026-04/2026"
+          "date": "Sept. 2026 – Déc. 2026"
         },
         {
           "id": "djob",
           "title": "Développeur Full Stack",
           "subtitle": "Djob",
-          "description": "Développeur Full-Stack (React/Flutter/Node.js) au sein d'une startup en croissance, responsable de l'évolution technique et du déploiement de nouvelles fonctionnalités pour une plateforme de recrutement.",
+          "description": "Développeur Full-Stack (React/Flutter/Node.js) au sein d'une startup en pleine croissance, responsable de l'évolution technique et du déploiement de nouvelles fonctionnalités pour une plateforme de recrutement.",
           "bullets": [
-            "Architecture complète de la structure applicative de l'interface frontend jusqu'à la modélisation de la base de données.",
-            "Migration intégrale de l'infrastructure et des services vers de nouveaux serveurs.",
-            "Déploiement d'application mobile sur Android et iOS."
+            "Architecture complète de la structure de l'application, de l'interface frontend à la modélisation de la base de données.",
+            "Migration transparente de l'infrastructure et des services vers de nouveaux serveurs.",
+            "Déploiement d'applications mobiles sur Android et iOS."
           ],
-          "date": "01/2026-04/2026"
+          "date": "Janv. 2026 – Avr. 2026"
         },
         {
           "id": "novaBus",
-          "title": "Stagiaire des Systèmes Embarqués de Contrôle",
+          "title": "Stagiaire en systèmes de contrôle embarqués",
           "subtitle": "Nova Bus",
-          "description": "Développement embarqué pour système de télémétrie du réseau CAN d'autobus.",
+          "description": "Développement embarqué sur réseau de bus CAN pour des systèmes de télémétrie.",
           "bullets": [
-            "Validations des algorithmes et fonctions sur véhicule ou banc de tests.",
-            "Développement d'applications et outils d'appoint pour automatiser les activités de développement et de validation.",
-            "Développement d'outils d'extraction et traitement de données avec AWS et PowerBI."
+            "Validation d'algorithmes et de fonctions sur véhicule ou banc d'essai.",
+            "Développement d'applications et d'outils de support pour automatiser les activités de développement et de validation.",
+            "Développement d'outils d'extraction et de traitement de données avec AWS et Power BI."
           ],
-          "date": "05/2025-08/2025"
+          "date": "Mai 2025 – Août 2025"
         },
         {
           "id": "woltersKluwer",
           "title": "Développeur DevOps",
           "subtitle": "Wolters Kluwer",
-          "description": "Automatisation et optimisation de la livraison continue de logiciels tout en maintenant la stabilité du système déjà présent.",
+          "description": "Développeur DevOps en charge de la création de pipelines CI/CD et de l'automatisation des processus pour soutenir la livraison continue.",
           "bullets": [
-            "Maintien et gestion des serveurs d'applications dans un environnement de production.",
-            "Création et optimisation de pipelines d'intégration continue/déploiement continu avec Jenkins et Azure DevOps en YAML.",
+            "Automatisation et optimisation de la livraison continue de logiciels tout en maintenant la stabilité du système existant en production.",
+            "Maintenance et gestion de serveurs d'applications dans un environnement de production.",
+            "Création et optimisation de pipelines d'intégration et de déploiement continus (CI/CD) avec Jenkins et Azure DevOps en YAML.",
             "Développement de scripts d'automatisation pour améliorer l'efficacité des processus."
           ],
-          "date": "09/2024-12/2024"
+          "date": "Sept. 2024 – Déc. 2024"
         }
       ]
     },
     {
-      "title": "Projets Académiques",
+      "title": "Projets académiques",
       "entries": [
         {
           "id": "aquawave",
@@ -126,49 +147,60 @@
             "Développement embarqué de la détection et correction d'erreurs.",
             "Gestion de projet et planification budgétaire pour un projet de conception majeur en ingénierie."
           ],
-          "date": "Été 2026 - Hiver 2027"
+          "date": "Été 2026 – Hiver 2027"
+        },
+        {
+          "id": "autonomousVehicle",
+          "title": "Projet de simulation de véhicule autonome",
+          "description": "Développement d'un robot mobile autonome capable de naviguer et de livrer des marchandises dans des environnements contraints.",
+          "bullets": [
+            "Programmation d'algorithmes de suivi de ligne et d'évitement d'obstacles en temps réel.",
+            "Modélisation numérique et validation de comportement avec Godot et Blender.",
+            "Optimisation de la précision des capteurs par l'implémentation de filtres mathématiques et de méthodes numériques."
+          ],
+          "date": "Automne 2025"
         },
         {
           "id": "imageProcessing",
-          "title": "Projet conception d'une unité de traitement d'image",
-          "description": "Conception d'une unité de traitement d'image pour une console de jeu vidéo en VHDL sur FPGA.",
+          "title": "Projet de conception d'une unité de traitement d'images",
+          "description": "Conception d'une unité de traitement d'images pour une console de jeux vidéo en VHDL sur FPGA.",
           "bullets": [
-            "Planification, suivi et coordination d'équipe avec méthodologie structurée.",
-            "Produit grand marché simulé, définition des besoins et spécifications.",
-            "Conception de système ordiné sur FPGA avec intégration hardware, firmware et interface utilisateur."
+            "Planification, suivi et coordination d'équipe avec une méthodologie structurée.",
+            "Simulation d'un produit grand public, définition des exigences et spécifications.",
+            "Conception de système informatisé sur FPGA avec intégration matérielle, logicielle et interface utilisateur."
           ],
           "date": "Hiver 2025"
         },
         {
           "id": "weatherSite",
-          "title": "Projet site web météo",
-          "description": "Réalisation d'un site capable de comparer et visualiser des données météorologiques de stations amateurs et d'Environnement Canada",
+          "title": "Projet de site web météorologique",
+          "description": "Développement d'un site web capable de comparer et de visualiser les données météorologiques de stations amateurs et d'Environnement Canada.",
           "bullets": [
-            "Développement en Java, HTML, JavaScript et CSS",
-            "Réalisation d'une base de données en PostgreSQL",
-            "Conteneurisation avec Docker"
+            "Développement avec Java, HTML, JavaScript et CSS.",
+            "Création d'une base de données PostgreSQL.",
+            "Conteneurisation avec Docker."
           ],
           "date": "Été 2024"
         },
         {
           "id": "videoGame",
           "title": "Projet de jeu vidéo",
-          "description": "Conception d'un jeu vidéo et d'une manette",
+          "description": "Conception d'un jeu vidéo et d'une manette.",
           "bullets": [
-            "Conception de PCB avec Altium",
-            "Développement en C++",
-            "Développement d'une interface utilisateur avec Qt Creator"
+            "Conception de circuits imprimés (PCB) avec Altium.",
+            "Développement en C++.",
+            "Création d'une interface utilisateur avec Qt Creator."
           ],
           "date": "Hiver 2024"
         },
         {
           "id": "plantRobot",
           "title": "Projet de robot arroseur de plantes",
-          "description": "Conception d'un robot capable de se déplacer d'une plante à une autre pour les arroser selon l'humidité détectée.",
+          "description": "Conception d'un robot capable de se déplacer entre les plantes pour les arroser en fonction des niveaux d'humidité détectés.",
           "bullets": [
-            "Programmation d'un microcontrôleur en C++",
-            "Assemblage de composantes électroniques",
-            "Gestion de projet"
+            "Programmation d'un microcontrôleur en C++.",
+            "Assemblage de composants électroniques.",
+            "Gestion de projet agile."
           ],
           "date": "Automne 2023"
         }
@@ -206,8 +238,8 @@
       ]
     },
     {
-      "title": "Loisirs et Intérêts",
-      "plain": "Natation - Gym - Ski - Escalade - Vélo - Course - Volleyball - Badminton - Cuisine"
+      "title": "Loisirs et intérêts",
+      "plain": "Natation - Gym - Ski - Escalade - Vélo - Course à pied - Volleyball - Badminton - Cuisine"
     }
   ]
 }

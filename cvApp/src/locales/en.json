@@ -14,7 +14,7 @@
       "entries": [
         {
           "id": "uds",
-          "title": "Bachelor's degree in Computer Engineering (co-op program)",
+          "title": "Bachelor's degree in Computer Engineering (co-op stream)",
           "subtitle": "Université de Sherbrooke",
           "date": "2023-2027"
         },
@@ -68,49 +68,70 @@
           "id": "cgi",
           "title": "Full Stack Developer",
           "subtitle": "CGI",
-          "description": "Full-Stack developer (Angular/Node.js) working on web application design, quality-control process innovation and performance optimization.",
-          "bullets": [
-            "Designed and built end-to-end web features using the MEAN stack.",
-            "Wrote, ran and maintained automated test suites with Playwright to ensure the stability and performance of deliverables.",
-            "Architected and fully integrated a new agentic QA system coupled with Playwright, improving test coverage and automated validation."
+          "projects": [
+            {
+              "title": "Designed and integrated an agentic-AI QA system",
+              "bullets": [
+                "Designed and integrated an automated testing system using AI agents and Playwright (TypeScript), replacing manual QA.",
+                "Migrated the test repository from Xray to Jira Cloud and adapted processes to work without Xray.",
+                "Cut QA time by 50 to 75% (from 1-2 h to 30 min) with equivalent test coverage.",
+                "Found and fixed dozens of defects, improving release quality."
+              ]
+            },
+            {
+              "title": "Quality assurance for the modernization of the Nethris payroll service centre (Desjardins)",
+              "bullets": [
+                "Wrote, ran and maintained automated tests with Playwright (TypeScript) for a platform serving more than 50,000 clients.",
+                "Validated features and detected defects during the modernization of payroll services."
+              ]
+            },
+            {
+              "title": "Developed an Agile management application",
+              "bullets": [
+                "Full-stack development of web features with MEAN (MongoDB, Express.js, Angular, Node.js).",
+                "Optimized performance, cutting load time by more than 50%.",
+                "Designed and delivered new features based on project needs."
+              ]
+            }
           ],
-          "date": "01/2026-04/2026"
+          "date": "Sept. 2026 – Dec. 2026"
         },
         {
           "id": "djob",
           "title": "Full Stack Developer",
           "subtitle": "Djob",
-          "description": "Full-Stack developer (React/Flutter/Node.js) at a growing startup, responsible for the technical evolution and rollout of new features for a recruitment platform.",
+          "description": "Full-Stack developer (React/Flutter/Node.js) at a fast-growing startup, responsible for the technical evolution and rollout of new features for a recruitment platform.",
           "bullets": [
-            "Designed the full application architecture, from the frontend interface down to the database model.",
-            "Migrated the entire infrastructure and services to new servers.",
-            "Deployed the mobile application on Android and iOS."
+            "Designed the full application architecture, from the frontend interface to the database model.",
+            "Seamlessly migrated the infrastructure and services to new servers.",
+            "Deployed mobile applications on Android and iOS."
           ],
-          "date": "01/2026-04/2026"
+          "date": "Jan. 2026 – Apr. 2026"
         },
         {
           "id": "novaBus",
           "title": "Embedded Control Systems Intern",
           "subtitle": "Nova Bus",
-          "description": "Embedded development for a CAN-bus telemetry system on buses.",
+          "description": "Embedded development on a CAN bus network for telemetry systems.",
           "bullets": [
             "Validated algorithms and functions on vehicles or test benches.",
-            "Built supporting applications and tools to automate development and validation activities.",
-            "Built data extraction and processing tools with AWS and PowerBI."
+            "Built support applications and tools to automate development and validation activities.",
+            "Built data extraction and processing tools with AWS and Power BI."
           ],
-          "date": "05/2025-08/2025"
+          "date": "May 2025 – Aug. 2025"
         },
         {
           "id": "woltersKluwer",
           "title": "DevOps Developer",
           "subtitle": "Wolters Kluwer",
-          "description": "Automated and optimized continuous software delivery while keeping the existing system stable.",
+          "description": "DevOps developer in charge of building CI/CD pipelines and automating processes to support continuous delivery.",
           "bullets": [
+            "Automated and optimized continuous software delivery while keeping the existing production system stable.",
             "Maintained and managed application servers in a production environment.",
-            "Created and optimized CI/CD pipelines with Jenkins and Azure DevOps in YAML.",
+            "Created and optimized continuous integration and deployment (CI/CD) pipelines with Jenkins and Azure DevOps in YAML.",
             "Wrote automation scripts to make processes more efficient."
           ],
-          "date": "09/2024-12/2024"
+          "date": "Sept. 2024 – Dec. 2024"
         }
       ]
     },
@@ -126,7 +147,18 @@
             "Embedded development of error detection and correction.",
             "Project management and budget planning for a major engineering design project."
           ],
-          "date": "Summer 2026 - Winter 2027"
+          "date": "Summer 2026 – Winter 2027"
+        },
+        {
+          "id": "autonomousVehicle",
+          "title": "Autonomous vehicle simulation project",
+          "description": "Built an autonomous mobile robot able to navigate and deliver goods in constrained environments.",
+          "bullets": [
+            "Programmed real-time line-following and obstacle-avoidance algorithms.",
+            "Digital modelling and behaviour validation with Godot and Blender.",
+            "Improved sensor accuracy by implementing mathematical filters and numerical methods."
+          ],
+          "date": "Fall 2025"
         },
         {
           "id": "imageProcessing",
@@ -134,8 +166,8 @@
           "description": "Designed an image processing unit for a video game console in VHDL on FPGA.",
           "bullets": [
             "Planning, tracking and team coordination using a structured methodology.",
-            "Simulated mass-market product: requirements and specifications definition.",
-            "Computer system design on FPGA with hardware, firmware and user interface integration."
+            "Simulated a consumer product: requirements and specifications definition.",
+            "Computer system design on FPGA with hardware, software and user interface integration."
           ],
           "date": "Winter 2025"
         },
@@ -144,9 +176,9 @@
           "title": "Weather website project",
           "description": "Built a website to compare and visualize weather data from amateur stations and Environment Canada.",
           "bullets": [
-            "Developed with Java, HTML, JavaScript and CSS",
-            "Built a PostgreSQL database",
-            "Containerized with Docker"
+            "Developed with Java, HTML, JavaScript and CSS.",
+            "Built a PostgreSQL database.",
+            "Containerized with Docker."
           ],
           "date": "Summer 2024"
         },
@@ -155,20 +187,20 @@
           "title": "Video game project",
           "description": "Designed a video game and a game controller.",
           "bullets": [
-            "PCB design with Altium",
-            "Development in C++",
-            "User interface built with Qt Creator"
+            "Printed circuit board (PCB) design with Altium.",
+            "Development in C++.",
+            "User interface built with Qt Creator."
           ],
           "date": "Winter 2024"
         },
         {
           "id": "plantRobot",
           "title": "Plant-watering robot project",
-          "description": "Designed a robot that moves from plant to plant and waters them according to the detected soil moisture.",
+          "description": "Designed a robot that moves between plants and waters them based on the detected moisture levels.",
           "bullets": [
-            "Microcontroller programming in C++",
-            "Electronic component assembly",
-            "Project management"
+            "Microcontroller programming in C++.",
+            "Electronic component assembly.",
+            "Agile project management."
           ],
           "date": "Fall 2023"
         }

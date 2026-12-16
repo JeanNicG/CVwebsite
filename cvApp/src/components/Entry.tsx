@@ -12,7 +12,7 @@ const LOGO_HEIGHT = 60;
 const MEDIA_MAX_WIDTH = 480;
 const MEDIA_ASPECT_RATIO = 16 / 9;
 const NO_BREAK_SPACE = ' ';
-const DATE_RANGE_SEPARATOR = ' - ';
+const DATE_RANGE_SEPARATOR = ' – ';
 
 // Glue each side of a "A - B" range with no-break spaces so it only wraps at the dash.
 const keepRangeSidesTogether = (date: string) =>
@@ -50,11 +50,37 @@ export const Entry = ({ entry, wide }: Props) => {
   const styles = useThemedStyles(createStyles);
   const labels = useLabels();
   return (
-    <Card wide={wide} date={keepRangeSidesTogether(entry.date)}>
+    <Card
+      wide={wide}
+      details={
+        (entry.bullets || entry.projects) && (
+          <>
+            {entry.bullets && (
+              <View style={styles.details}>
+                {entry.bullets.map((bullet) => (
+                  <Bullet key={bullet}>{bullet}</Bullet>
+                ))}
+              </View>
+            )}
+            {entry.projects?.map((project) => (
+              <View key={project.title} style={styles.details}>
+                <Text style={[styles.text, styles.projectTitle]}>{project.title}</Text>
+                {project.bullets.map((bullet) => (
+                  <Bullet key={bullet}>{bullet}</Bullet>
+                ))}
+              </View>
+            ))}
+          </>
+        )
+      }
+    >
       <View style={styles.header}>
         <View style={styles.headerText}>
           <Text style={styles.title}>{entry.title}</Text>
-          {entry.subtitle && <Text style={styles.subtitle}>{entry.subtitle}</Text>}
+          <Text style={styles.subtitle}>
+            {entry.subtitle && `${entry.subtitle} · `}
+            <Text style={styles.date}>{keepRangeSidesTogether(entry.date)}</Text>
+          </Text>
         </View>
         {entry.logo && (
           <View style={styles.logoBox}>
@@ -70,20 +96,18 @@ export const Entry = ({ entry, wide }: Props) => {
       )}
       {entry.certificate && Platform.OS === 'web' && <CertificateLink certificate={entry.certificate} label={labels.certificate} />}
       {entry.description && <Text style={styles.text}>{entry.description}</Text>}
-      {entry.bullets?.map((bullet) => (
-        <Bullet key={bullet}>{bullet}</Bullet>
-      ))}
     </Card>
   );
 };
 
 const createStyles = (colors: Palette) =>
   StyleSheet.create({
-    text: bodyText(colors),
+    text: { ...bodyText(colors), maxWidth: '100%' }, // full card width, not the reading column
     header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: space.xl },
     headerText: { flex: 1, gap: space.hair },
     title: { color: colors.title, fontFamily: font.displayBold, fontSize: fontSize.subheading, lineHeight: lineHeight.body, ...textWrap('balance') },
     subtitle: { color: colors.text, fontFamily: font.bodyItalic, fontSize: fontSize.body, lineHeight: lineHeight.compact },
+    date: { color: colors.muted, fontFamily: font.body, fontVariant: ['tabular-nums'] },
     logoBox: {
       width: LOGO_WIDTH,
       height: LOGO_HEIGHT,
@@ -107,6 +131,8 @@ const createStyles = (colors: Palette) =>
     focused: focusRing(colors),
     certificateLink: { alignSelf: 'flex-start', cursor: 'pointer' },
     certificateLabel: { color: colors.link, fontFamily: font.body, fontSize: fontSize.label },
+    details: { gap: space.md },
+    projectTitle: { color: colors.title, fontFamily: font.bodyBold },
     bulletRow: { flexDirection: 'row', gap: space.lg },
     bulletText: { flex: 1 },
     bulletMarker: { color: colors.muted, marginTop: space.hair, maxWidth: undefined },

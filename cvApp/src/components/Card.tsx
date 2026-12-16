@@ -6,16 +6,23 @@ import { borderWidth, font, fontSize, layout, lineHeight, radius, space, type Pa
 const DATE_MAX_FONT_SCALE = 1.3;
 const PADDING = space.xxxl;
 
-type Props = { wide: boolean; date: string; children: ReactNode };
+// details: shown below the date and children, across the full card width.
+// date: shown in a left column on wide screens; leave it out for a full-width card.
+type Props = { wide: boolean; date?: string; children: ReactNode; details?: ReactNode };
 
-export const Card = ({ wide, date, children }: Props) => {
+export const Card = ({ wide, date, children, details }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
-    <View style={[styles.card, wide && styles.cardWide]}>
-      <Text style={[styles.date, wide && styles.dateWide]} maxFontSizeMultiplier={DATE_MAX_FONT_SCALE}>
-        {date}
-      </Text>
-      <View style={styles.body}>{children}</View>
+    <View style={styles.card}>
+      <View style={[styles.top, wide && styles.topWide]}>
+        {date && (
+          <Text style={[styles.date, wide && styles.dateWide]} maxFontSizeMultiplier={DATE_MAX_FONT_SCALE}>
+            {date}
+          </Text>
+        )}
+        <View style={styles.body}>{children}</View>
+      </View>
+      {details && <View style={styles.details}>{details}</View>}
     </View>
   );
 };
@@ -24,14 +31,15 @@ const createStyles = (colors: Palette) =>
   StyleSheet.create({
     card: {
       padding: PADDING,
-      gap: space.sm,
+      gap: space.xxxl,
       marginTop: space.xl,
       borderRadius: radius.large,
       borderWidth: borderWidth.thin,
       borderColor: colors.rule,
       backgroundColor: colors.surface,
     },
-    cardWide: { flexDirection: 'row', gap: space.xl },
+    top: { gap: space.sm },
+    topWide: { flexDirection: 'row', gap: space.xl },
     date: {
       color: colors.muted,
       fontFamily: font.displayBold,
@@ -41,4 +49,5 @@ const createStyles = (colors: Palette) =>
     },
     dateWide: { width: layout.dateColumnWidth },
     body: { flex: 1, gap: space.md },
+    details: { gap: space.jumbo }, // gap between groups: ~4x the gap inside one
   });

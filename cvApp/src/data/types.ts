@@ -8,6 +8,7 @@ export type EntryData = {
   subtitle?: string;
   description?: string;
   bullets?: string[];
+  projects?: { title: string; bullets: string[] }[];
   date: string;
   logo?: ImageSourcePropType;
   picture?: ImageSourcePropType;
