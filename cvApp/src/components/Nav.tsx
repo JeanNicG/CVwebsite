@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useThemedStyles } from '../ThemeProvider';
-import { focusRing, font, fontSize, layout, space, type Palette, type PressState } from '../theme';
+import { focusRing, font, fontSize, layout, space, type Palette } from '../theme';
+import { type PressState } from '../styleHelpers';
 
 const DASH_HEIGHT = 2;
 const DASH_WIDTH = { idle: 14, hovered: 20, active: 28 };

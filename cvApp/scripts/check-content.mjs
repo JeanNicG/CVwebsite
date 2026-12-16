@@ -1,4 +1,4 @@
-// Entries in fr.json, en.json and data/media.ts are matched by position: fail the build when the shapes differ.
+// fr.json and en.json must describe the same entries, and data/media.ts may only name entry ids that exist.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
@@ -17,8 +17,11 @@ const countOf = (items) => items?.length ?? 0;
 const shape = (sections) => sections.map((section) => [countOf(section.entries), countOf(section.text)]);
 
 assert.deepEqual(shape(en.sections), shape(fr.sections), 'locales/en.json does not match locales/fr.json');
-assert.deepEqual(
-  media.map(countOf),
-  fr.sections.map((section) => countOf(section.entries)),
-  'media in data/media.ts does not match the entries in locales/fr.json',
-);
+const ids = (sections) => sections.flatMap((section) => section.entries?.map((entry) => entry.id) ?? []);
+const frIds = ids(fr.sections);
+
+assert.deepEqual(ids(en.sections), frIds, 'entry ids in locales/en.json do not match locales/fr.json');
+assert.equal(new Set(frIds).size, frIds.length, 'entry ids in the locale files must be unique');
+for (const key of Object.keys(media)) {
+  assert.ok(frIds.includes(key), `data/media.ts names "${key}", which is not an entry id in the locale files`);
+}

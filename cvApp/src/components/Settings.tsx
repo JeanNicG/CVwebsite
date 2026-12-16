@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, radius, space, type Palette, type ThemeName, pressStyle, type PressState } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, layout, radius, space, type Palette, type ThemeName } from '../theme';
+import { pressStyle, type PressState } from '../styleHelpers';
 import { ThemePicker } from './ThemePicker';
 
 type Props = { lang: Lang; onToggleLang: () => void; themeLabels: Record<ThemeName, string> };

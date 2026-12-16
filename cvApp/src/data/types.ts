@@ -3,6 +3,7 @@ import type { ImageSourcePropType } from 'react-native';
 export type Lang = 'fr' | 'en';
 
 export type EntryData = {
+  id: string;
   title: string;
   subtitle?: string;
   description?: string;

@@ -10,9 +10,9 @@ export const getCv = (lang: Lang) => {
   return {
     tagline,
     ui,
-    sections: (sections as SectionData[]).map((section, sectionIndex) => ({
+    sections: (sections as SectionData[]).map((section) => ({
       ...section,
-      entries: section.entries?.map((entry, entryIndex) => ({ ...entry, ...media[sectionIndex][entryIndex] })),
+      entries: section.entries?.map((entry) => ({ ...entry, ...media[entry.id] })),
     })),
   };
 };

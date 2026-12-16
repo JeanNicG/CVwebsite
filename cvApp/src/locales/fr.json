@@ -13,16 +13,19 @@
       "title": "Éducation et Formation",
       "entries": [
         {
+          "id": "uds",
           "title": "Baccalauréat en génie informatique (programme coopératif)",
           "subtitle": "Université de Sherbrooke",
           "date": "2023-2027"
         },
         {
+          "id": "montmorency",
           "title": "Diplôme d'études collégiales en sciences de la nature",
           "subtitle": "Collège Montmorency",
           "date": "2021-2023"
         },
         {
+          "id": "udemyAws",
           "title": "Ultimate AWS Certified Developer Associate 2025 DVA-C02 | 32 hours",
           "subtitle": "Udemy",
           "date": "2025"
@@ -62,6 +65,7 @@
       "title": "Expérience Professionnelle",
       "entries": [
         {
+          "id": "cgi",
           "title": "Développeur Full Stack",
           "subtitle": "CGI",
           "description": "Développeur Full-Stack (Angular/Node.js) notamment pour la conception d'applications web et l'innovation des processus de contrôle qualité et de l'optimisation des performances.",
@@ -73,6 +77,7 @@
           "date": "01/2026-04/2026"
         },
         {
+          "id": "djob",
           "title": "Développeur Full Stack",
           "subtitle": "Djob",
           "description": "Développeur Full-Stack (React/Flutter/Node.js) au sein d'une startup en croissance, responsable de l'évolution technique et du déploiement de nouvelles fonctionnalités pour une plateforme de recrutement.",
@@ -84,6 +89,7 @@
           "date": "01/2026-04/2026"
         },
         {
+          "id": "novaBus",
           "title": "Stagiaire des Systèmes Embarqués de Contrôle",
           "subtitle": "Nova Bus",
           "description": "Développement embarqué pour système de télémétrie du réseau CAN d'autobus.",
@@ -95,6 +101,7 @@
           "date": "05/2025-08/2025"
         },
         {
+          "id": "woltersKluwer",
           "title": "Développeur DevOps",
           "subtitle": "Wolters Kluwer",
           "description": "Automatisation et optimisation de la livraison continue de logiciels tout en maintenant la stabilité du système déjà présent.",
@@ -111,6 +118,7 @@
       "title": "Projets Académiques",
       "entries": [
         {
+          "id": "aquawave",
           "title": "Projet de communication acoustique sous-marine",
           "description": "Développement d'un prototype de communication acoustique sous-marine en partenariat avec Aquawave pour leur système destiné à limiter le contact des équipements de pêche commerciale avec le fond marin.",
           "bullets": [
@@ -121,6 +129,7 @@
           "date": "Été 2026 - Hiver 2027"
         },
         {
+          "id": "imageProcessing",
           "title": "Projet conception d'une unité de traitement d'image",
           "description": "Conception d'une unité de traitement d'image pour une console de jeu vidéo en VHDL sur FPGA.",
           "bullets": [
@@ -131,6 +140,7 @@
           "date": "Hiver 2025"
         },
         {
+          "id": "weatherSite",
           "title": "Projet site web météo",
           "description": "Réalisation d'un site capable de comparer et visualiser des données météorologiques de stations amateurs et d'Environnement Canada",
           "bullets": [
@@ -141,6 +151,7 @@
           "date": "Été 2024"
         },
         {
+          "id": "videoGame",
           "title": "Projet de jeu vidéo",
           "description": "Conception d'un jeu vidéo et d'une manette",
           "bullets": [
@@ -151,6 +162,7 @@
           "date": "Hiver 2024"
         },
         {
+          "id": "plantRobot",
           "title": "Projet de robot arroseur de plantes",
           "description": "Conception d'un robot capable de se déplacer d'une plante à une autre pour les arroser selon l'humidité détectée.",
           "bullets": [
@@ -167,6 +179,7 @@
       "intro": "Projets Expo-Science Hydro-Québec :",
       "entries": [
         {
+          "id": "algorithms",
           "title": "Le pouvoir des algorithmes, Prix Manufacturier innovant du CRIQ",
           "bullets": [
             "Utilisation de Python et d'implémentations en C# pour l'échange de visage sur une vidéo.",
@@ -175,6 +188,7 @@
           "date": "2019"
         },
         {
+          "id": "ionEngine",
           "title": "Le moteur ionique",
           "bullets": [
             "Conception d'un moteur ionique simplifié pour évaluer les paramètres influençant sa performance"
@@ -182,6 +196,7 @@
           "date": "2018"
         },
         {
+          "id": "bacteria",
           "title": "Bactéries extraterrestres, Premier prix Hydro-Québec",
           "bullets": [
             "Ensemencement de cultures de bactéries aérobiques et anaérobiques sur des boîtes de Pétri et évaluation de leur croissance dans plusieurs conditions pour un projet d'expérimentation"

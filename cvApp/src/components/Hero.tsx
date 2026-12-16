@@ -1,10 +1,11 @@
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { email, linkedin, name } from '../data/profile';
 import type { ReactNode } from 'react';
 import { SignalTrace } from './SignalTrace';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, font, fontSize, layout, lineHeight, radius, space, textWrap, type Palette, pressStyle, type PressState } from '../theme';
+import { borderWidth, common, focusRing, font, fontSize, layout, lineHeight, radius, space, type Palette } from '../theme';
+import { textWrap, pressStyle, type PressState } from '../styleHelpers';
 
 const ICON_SIZE = 18;
 const NAME_LETTER_SPACING = -1;
@@ -69,7 +70,7 @@ const createStyles = (colors: Palette) =>
     linkButton: {
       minHeight: layout.minTouchTarget,
       paddingVertical: space.lg,
-      paddingLeft: space.xxl - 2, // icon side: text-side padding minus 2
+      paddingLeft: space.xxl - 2, // optical: the icon's own side space makes this edge look wider
       paddingRight: space.xxl,
       flexDirection: 'row',
       alignItems: 'center',

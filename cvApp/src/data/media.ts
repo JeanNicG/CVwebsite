@@ -1,6 +1,5 @@
 import type { Media } from './types';
 
-// Loaded with require() so Metro bundles them.
 const img = {
   uds: require('../../assets/images/uds_logo.png'),
   montmorency: require('../../assets/images/CollegeMontmorencyLogo.png'),
@@ -19,12 +18,17 @@ const video = {
   robot: require('../../assets/images/robot.mp4'),
 };
 
-// Media per section, then per entry, in the same order as the entries in the locale files.
-export const media: Media[][] = [
-  [{ logo: img.uds }, { logo: img.montmorency }, { logo: img.udemy, certificate: img.udemyCertificate }],
-  [],
-  [{ logo: img.cgi }, { logo: img.djob }, { logo: img.novaBus }, { logo: img.woltersKluwer }],
-  [{ logo: img.aquawave }, {}, { picture: img.meteo }, { video: video.videoGame }, { video: video.robot }],
-  [{}, {}, {}],
-  [],
-];
+// Keyed by the entry "id" in the locale files; entries without media are left out.
+export const media: Record<string, Media> = {
+  uds: { logo: img.uds },
+  montmorency: { logo: img.montmorency },
+  udemyAws: { logo: img.udemy, certificate: img.udemyCertificate },
+  cgi: { logo: img.cgi },
+  djob: { logo: img.djob },
+  novaBus: { logo: img.novaBus },
+  woltersKluwer: { logo: img.woltersKluwer },
+  aquawave: { logo: img.aquawave },
+  weatherSite: { picture: img.meteo },
+  videoGame: { video: video.videoGame },
+  plantRobot: { video: video.robot },
+};

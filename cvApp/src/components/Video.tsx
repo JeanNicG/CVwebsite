@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { common, focusRing, type Palette, pressStyle, type PressState } from '../theme';
+import { common, focusRing, type Palette } from '../theme';
+import { pressStyle, type PressState } from '../styleHelpers';
 
 const PLAY_ICON_SIZE = 40;
 

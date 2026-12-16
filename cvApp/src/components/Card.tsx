@@ -8,7 +8,6 @@ const PADDING = space.xxxl;
 
 type Props = { wide: boolean; date: string; children: ReactNode };
 
-// Narrow: date above content. Wide: date in a left column, content on the right.
 export const Card = ({ wide, date, children }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (

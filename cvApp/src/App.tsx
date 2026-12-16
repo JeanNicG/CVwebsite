@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import { BricolageGrotesque_600SemiBold, BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque';
-import { Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold } from '@expo-google-fonts/inter';
+// Per-weight paths: the package root pulls every weight into the build.
+import { BricolageGrotesque_600SemiBold } from '@expo-google-fonts/bricolage-grotesque/600SemiBold';
+import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_400Regular_Italic } from '@expo-google-fonts/inter/400Regular_Italic';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { FadeIn } from './components/FadeIn';
 import { FLOATING_BUTTON_HEIGHT, FLOATING_BUTTON_MARGIN, FloatingButton } from './components/FloatingButton';
 import { Hero } from './components/Hero';
@@ -12,16 +15,11 @@ import { Nav } from './components/Nav';
 import { Section } from './components/Section';
 import { Settings } from './components/Settings';
 import { getCv } from './data/cv';
+import { LabelsContext } from './LabelsContext';
 import { useLang } from './hooks/useLang';
 import { SCROLL_EVENT_THROTTLE_MS, useScrollSpy } from './hooks/useScrollSpy';
-import { ThemeProvider, useTheme, useThemedStyles } from './ThemeProvider';
+import { ThemeProvider, useThemedStyles } from './ThemeProvider';
 import { borderWidth, common, layout, radius, shadow, space, type Palette } from './theme';
-
-// Web on macOS renders text heavier than intended; set once on the root. Other platforms ignore it.
-if (Platform.OS === 'web') {
-  document.documentElement.style.setProperty('-webkit-font-smoothing', 'antialiased');
-  document.documentElement.style.setProperty('-moz-osx-font-smoothing', 'grayscale');
-}
 
 const SIDEBAR_PADDING_TOP = 56;
 const SIDEBAR_GAP = 48;
@@ -31,7 +29,6 @@ const MENU_GAP_ABOVE_BUTTON = space.xl;
 
 const CvScreen = () => {
   const styles = useThemedStyles(createStyles);
-  const { colors } = useTheme();
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_400Regular_Italic,
@@ -61,45 +58,46 @@ const CvScreen = () => {
   );
 
   return (
-    <SafeAreaView style={[styles.screen, sidebar && styles.screenRow]}>
-      <StatusBar style={colors.statusBar} />
-      {sidebar && (
-        <View style={styles.sidebar}>
-          <View style={styles.sidebarTop}>
-            <Hero tagline={tagline} sidebar />
-            {nav}
-          </View>
-          {settings}
-        </View>
-      )}
-      <ScrollView
-        ref={scroll.scrollRef}
-        style={common.fill}
-        contentContainerStyle={[styles.content, { paddingBottom: height - LAST_SECTION_VISIBLE_HEIGHT }]}
-        scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
-        onScroll={scroll.onScroll}
-      >
-        {!sidebar && (
-          <Hero tagline={tagline} sidebar={false}>
+    <LabelsContext.Provider value={ui}>
+      <SafeAreaView style={[styles.screen, sidebar && styles.screenRow]}>
+        {sidebar && (
+          <View style={styles.sidebar}>
+            <View style={styles.sidebarTop}>
+              <Hero tagline={tagline} sidebar />
+              {nav}
+            </View>
             {settings}
-          </Hero>
+          </View>
         )}
-        {sections.map((section, index) => (
-          <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
-            <Section section={section} wide={wide} certificateLabel={ui.certificate} playVideoLabel={ui.playVideo} />
-          </FadeIn>
-        ))}
-      </ScrollView>
-      {!sidebar && (
-        <>
-          {menuOpen && <View style={styles.menu}>{nav}</View>}
-          <FloatingButton side="left" icon={menuOpen ? 'times' : 'bars'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
-        </>
-      )}
-      {scroll.showBackToTop && (
-        <FloatingButton side="right" icon="arrow-up" label={wide ? ui.topShort : undefined} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
-      )}
-    </SafeAreaView>
+        <ScrollView
+          ref={scroll.scrollRef}
+          style={common.fill}
+          contentContainerStyle={[styles.content, { paddingBottom: height - LAST_SECTION_VISIBLE_HEIGHT }]}
+          scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
+          onScroll={scroll.onScroll}
+        >
+          {!sidebar && (
+            <Hero tagline={tagline} sidebar={false}>
+              {settings}
+            </Hero>
+          )}
+          {sections.map((section, index) => (
+            <FadeIn key={section.title} index={index} onLayout={(top) => scroll.onSectionLayout(index, top)}>
+              <Section section={section} wide={wide} />
+            </FadeIn>
+          ))}
+        </ScrollView>
+        {!sidebar && (
+          <>
+            {menuOpen && <View style={styles.menu}>{nav}</View>}
+            <FloatingButton side="left" icon={menuOpen ? 'times' : 'bars'} accessibilityLabel={ui.menu} onPress={() => setMenuOpen((isOpen) => !isOpen)} />
+          </>
+        )}
+        {scroll.showBackToTop && (
+          <FloatingButton side="right" icon="arrow-up" label={wide ? ui.topShort : undefined} accessibilityLabel={ui.top} onPress={scroll.scrollToTop} />
+        )}
+      </SafeAreaView>
+    </LabelsContext.Provider>
   );
 };
 

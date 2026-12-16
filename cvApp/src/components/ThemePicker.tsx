@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme, useThemedStyles } from '../ThemeProvider';
-import { borderWidth, common, focusRing, layout, palettes, space, type Palette, type ThemeName, pressStyle, type PressState } from '../theme';
+import { borderWidth, common, focusRing, layout, palettes, space, type Palette, type ThemeName } from '../theme';
+import { pressStyle, type PressState } from '../styleHelpers';
 
 const SWATCH_SIZE = 28;
 const SWATCH_DOT_SIZE = 12;
@@ -8,7 +9,6 @@ const HIT_SLOP = (layout.minTouchTarget - SWATCH_SIZE) / 2;
 
 const themeNames = Object.keys(palettes) as ThemeName[];
 
-// One round swatch per theme, showing that theme's background and accent.
 export const ThemePicker = ({ labels }: { labels: Record<ThemeName, string> }) => {
   const styles = useThemedStyles(createStyles);
   const { themeName, setThemeName } = useTheme();

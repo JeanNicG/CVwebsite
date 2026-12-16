@@ -1,4 +1,4 @@
-import { StyleSheet, type PressableStateCallbackType, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export type ThemeName = 'dark' | 'light' | 'everforest';
 
@@ -17,7 +17,6 @@ export type Palette = {
   navDash: string;
   shadow: string;
   imageOutline: string; // pure black/white at 10%, never tinted
-  statusBar: 'light' | 'dark';
 };
 
 export const palettes: Record<ThemeName, Palette> = {
@@ -36,7 +35,6 @@ export const palettes: Record<ThemeName, Palette> = {
     navDash: '#444444',
     shadow: 'rgba(0,0,0,0.5)',
     imageOutline: 'rgba(255,255,255,0.1)',
-    statusBar: 'light',
   },
   light: {
     background: '#fafafa',
@@ -53,7 +51,6 @@ export const palettes: Record<ThemeName, Palette> = {
     navDash: '#c4c4c4',
     shadow: 'rgba(0,0,0,0.14)',
     imageOutline: 'rgba(0,0,0,0.1)',
-    statusBar: 'dark',
   },
   everforest: {
     background: '#2d353b',
@@ -70,7 +67,6 @@ export const palettes: Record<ThemeName, Palette> = {
     navDash: '#475258',
     shadow: 'rgba(0,0,0,0.4)',
     imageOutline: 'rgba(255,255,255,0.1)',
-    statusBar: 'light',
   },
 };
 
@@ -141,43 +137,16 @@ export const layout = {
   sidebarBreakpoint: 900, // at/above this width the nav becomes a fixed left sidebar
   sidebarWidth: 300,
   contentMaxWidth: 1040,
-  textMaxWidth: 620, // reading column
+  textMaxWidth: 620,
   dateColumnWidth: 150,
   minTouchTarget: 44,
 };
 
 const PRESSED_OPACITY = 0.6;
 const PRESSED_SCALE = 0.96;
-const PRESS_TRANSITION_MS = 120;
 
 export const common = StyleSheet.create({
   fill: { width: '100%', height: '100%' },
   pressed: { opacity: PRESSED_OPACITY, transform: [{ scale: PRESSED_SCALE }] },
-  fullWidth: { maxWidth: '100%' }, // instead of the reading column
+  fullWidth: { maxWidth: '100%' },
 });
-
-export const pressTransition = { transitionProperty: ['transform', 'opacity'], transitionDuration: PRESS_TRANSITION_MS } as const;
-
-// react-native-web adds `hovered` and `focused` to the Pressable state; React Native's types don't know them.
-export type PressState = PressableStateCallbackType & { hovered?: boolean; focused?: boolean };
-
-// Shared Pressable look: the base styles, then press feedback, then the focus ring.
-export const pressStyle = ({ pressed, focused }: PressState, focusedStyle: StyleProp<ViewStyle>, ...base: StyleProp<ViewStyle>[]) => [
-  ...base,
-  pressTransition as ViewStyle, // web-only keys, unknown to React Native's types
-  pressed && common.pressed,
-  focused && focusedStyle,
-];
-
-// react-native-web passes `text-wrap` through, but React Native's style types don't know it.
-export const textWrap = (mode: 'balance' | 'pretty'): object => ({ textWrap: mode });
-
-export const bodyText = (colors: Palette) =>
-  ({
-    color: colors.text,
-    fontFamily: font.body,
-    fontSize: fontSize.body,
-    lineHeight: lineHeight.body,
-    maxWidth: layout.textMaxWidth,
-    ...textWrap('pretty'),
-  }) as const;

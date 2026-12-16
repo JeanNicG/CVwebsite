@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { SectionData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { bodyText, common, font, fontSize, layout, lineHeight, space, textWrap, type Palette } from '../theme';
+import { common, font, fontSize, layout, lineHeight, space, type Palette } from '../theme';
+import { bodyText, textWrap } from '../styleHelpers';
 import { Card } from './Card';
 import { Entry } from './Entry';
 
@@ -11,9 +12,9 @@ const TITLE_BAR_HEIGHT = 3;
 const TITLE_BAR_RADIUS = 2;
 const TITLE_LETTER_SPACING = -0.5;
 
-type Props = { section: SectionData; wide: boolean; certificateLabel: string; playVideoLabel: string };
+type Props = { section: SectionData; wide: boolean };
 
-export const Section = ({ section, wide, certificateLabel, playVideoLabel }: Props) => {
+export const Section = ({ section, wide }: Props) => {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.section}>
@@ -21,7 +22,7 @@ export const Section = ({ section, wide, certificateLabel, playVideoLabel }: Pro
       <View style={styles.titleBar} />
       {section.intro && <Text style={styles.intro}>{section.intro}</Text>}
       {section.entries?.map((entry) => (
-        <Entry key={`${entry.title}-${entry.subtitle}`} entry={entry} wide={wide} certificateLabel={certificateLabel} playVideoLabel={playVideoLabel} />
+        <Entry key={entry.id} entry={entry} wide={wide} />
       ))}
       {section.text?.map(([label, value]) => (
         <Card key={label} wide={wide} date={label}>

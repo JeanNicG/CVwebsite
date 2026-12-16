@@ -1,7 +1,9 @@
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EntryData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
-import { bodyText, common, focusRing, font, fontSize, lineHeight, radius, space, textWrap, type Palette, pressStyle, type PressState } from '../theme';
+import { common, focusRing, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
+import { bodyText, textWrap, pressStyle, type PressState } from '../styleHelpers';
+import { useLabels } from '../LabelsContext';
 import { Card } from './Card';
 import { Video } from './Video';
 
@@ -42,10 +44,11 @@ const CertificateLink = ({ certificate, label }: { certificate: NonNullable<Entr
   );
 };
 
-type Props = { entry: EntryData; wide: boolean; certificateLabel: string; playVideoLabel: string };
+type Props = { entry: EntryData; wide: boolean };
 
-export const Entry = ({ entry, wide, certificateLabel, playVideoLabel }: Props) => {
+export const Entry = ({ entry, wide }: Props) => {
   const styles = useThemedStyles(createStyles);
+  const labels = useLabels();
   return (
     <Card wide={wide} date={keepRangeSidesTogether(entry.date)}>
       <View style={styles.header}>
@@ -62,10 +65,10 @@ export const Entry = ({ entry, wide, certificateLabel, playVideoLabel }: Props) 
       {(entry.picture || entry.video) && (
         <View style={styles.mediaBox}>
           {entry.picture && <Image source={entry.picture} style={common.fill} resizeMode="contain" />}
-          {entry.video && <Video source={entry.video} label={playVideoLabel} />}
+          {entry.video && <Video source={entry.video} label={labels.playVideo} />}
         </View>
       )}
-      {entry.certificate && Platform.OS === 'web' && <CertificateLink certificate={entry.certificate} label={certificateLabel} />}
+      {entry.certificate && Platform.OS === 'web' && <CertificateLink certificate={entry.certificate} label={labels.certificate} />}
       {entry.description && <Text style={styles.text}>{entry.description}</Text>}
       {entry.bullets?.map((bullet) => (
         <Bullet key={bullet}>{bullet}</Bullet>

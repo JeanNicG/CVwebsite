@@ -31,7 +31,6 @@ export const useTheme = () => {
   return theme;
 };
 
-// Builds a component's styles once per theme change.
 export const useThemedStyles = <Styles,>(createStyles: (colors: Palette) => Styles) => {
   const { colors } = useTheme();
   return useMemo(() => createStyles(colors), [createStyles, colors]);
