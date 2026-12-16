@@ -92,7 +92,7 @@ export const Entry = ({ entry, wide }: Props) => {
       {(entry.picture || entry.video) && (
         <View style={styles.mediaBox}>
           {entry.picture && <Image source={entry.picture} style={common.fill} resizeMode="contain" />}
-          {entry.video && <Video source={entry.video} label={labels.playVideo} />}
+          {entry.video && <Video source={entry.video} poster={entry.videoPoster} label={labels.playVideo} />}
         </View>
       )}
       {entry.certificate && Platform.OS === 'web' && <CertificateLink certificate={entry.certificate} label={labels.certificate} />}

@@ -13,6 +13,7 @@ export type EntryData = {
   logo?: ImageSourcePropType;
   picture?: ImageSourcePropType;
   video?: number;
+  videoPoster?: ImageSourcePropType; // still shown behind the play button until the video starts
   certificate?: number;
 };
 
@@ -24,4 +25,4 @@ export type SectionData = {
   plain?: string;
 };
 
-export type Media = Pick<EntryData, 'logo' | 'picture' | 'video' | 'certificate'>;
+export type Media = Pick<EntryData, 'logo' | 'picture' | 'video' | 'videoPoster' | 'certificate'>;

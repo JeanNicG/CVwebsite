@@ -13,6 +13,11 @@ const img = {
   meteo: require('../../media/meteoLog.png'),
 };
 
+const poster = {
+  videoGame: require('../../media/videoGamePoster.jpg'),
+  robot: require('../../media/robotPoster.jpg'),
+};
+
 const video = {
   videoGame: require('../../media/videoGame.mp4'),
   robot: require('../../media/robot.mp4'),
@@ -29,6 +34,6 @@ export const media: Record<string, Media> = {
   woltersKluwer: { logo: img.woltersKluwer },
   aquawave: { logo: img.aquawave },
   weatherSite: { picture: img.meteo },
-  videoGame: { video: video.videoGame },
-  plantRobot: { video: video.robot },
+  videoGame: { video: video.videoGame, videoPoster: poster.videoGame },
+  plantRobot: { video: video.robot, videoPoster: poster.robot },
 };
