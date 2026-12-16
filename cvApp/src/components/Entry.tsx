@@ -1,4 +1,5 @@
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Asset } from 'expo-asset';
 import type { EntryData } from '../data/types';
 import { useThemedStyles } from '../ThemeProvider';
 import { common, focusRing, font, fontSize, lineHeight, radius, space, type Palette } from '../theme';
@@ -35,7 +36,7 @@ const CertificateLink = ({ certificate, label }: { certificate: NonNullable<Entr
   const styles = useThemedStyles(createStyles);
   return (
     <Pressable
-      onPress={() => Linking.openURL(Image.resolveAssetSource(certificate)?.uri ?? '')}
+      onPress={() => Linking.openURL(Asset.fromModule(certificate).uri)}
       accessibilityRole="link"
       style={(state: PressState) => pressStyle(state, styles.focused, styles.certificateLink)}
     >

@@ -1,21 +1,21 @@
 import type { Media } from './types';
 
 const img = {
-  uds: require('../../assets/images/uds_logo.png'),
-  montmorency: require('../../assets/images/CollegeMontmorencyLogo.png'),
-  udemy: require('../../assets/images/udemyLogo.png'),
-  udemyCertificate: require('../../assets/images/udemyCertificate.jpg'),
-  cgi: require('../../assets/images/cgi_logo.png'),
-  djob: require('../../assets/images/djob_logo.png'),
-  novaBus: require('../../assets/images/NovaBuslogo.png'),
-  woltersKluwer: require('../../assets/images/wolters_kluwer_logo.png'),
-  aquawave: require('../../assets/images/aquawave_logo.png'),
-  meteo: require('../../assets/images/meteoLog.png'),
+  uds: require('../../media/uds_logo.png'),
+  montmorency: require('../../media/CollegeMontmorencyLogo.png'),
+  udemy: require('../../media/udemyLogo.png'),
+  udemyCertificate: require('../../media/udemyCertificate.jpg'),
+  cgi: require('../../media/cgi_logo.png'),
+  djob: require('../../media/djob_logo.png'),
+  novaBus: require('../../media/NovaBuslogo.png'),
+  woltersKluwer: require('../../media/wolters_kluwer_logo.png'),
+  aquawave: require('../../media/aquawave_logo.png'),
+  meteo: require('../../media/meteoLog.png'),
 };
 
 const video = {
-  videoGame: require('../../assets/images/videoGame.mp4'),
-  robot: require('../../assets/images/robot.mp4'),
+  videoGame: require('../../media/videoGame.mp4'),
+  robot: require('../../media/robot.mp4'),
 };
 
 // Keyed by the entry "id" in the locale files; entries without media are left out.

@@ -13,7 +13,7 @@ export type EntryData = {
   logo?: ImageSourcePropType;
   picture?: ImageSourcePropType;
   video?: number;
-  certificate?: ImageSourcePropType; // opened in a new tab via a "View certificate" link
+  certificate?: number;
 };
 
 export type SectionData = {
